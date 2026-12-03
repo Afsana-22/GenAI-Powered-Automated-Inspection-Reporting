@@ -1,4 +1,3 @@
-
 import base64
 import requests
 from pathlib import Path

@@ -3,7 +3,6 @@ from pathlib import Path
 
 import cv2
 
-
 def create_annotated_image(
     image_path,
     detection_result,
@@ -53,7 +52,6 @@ def create_annotated_image(
         x2 = int(x2)
         y2 = int(y2)
 
-        # Draw bounding box
         cv2.rectangle(
             image,
             (x1, y1),
@@ -62,13 +60,11 @@ def create_annotated_image(
             2
         )
 
-        # Label
         label = (
             f"{class_name} "
             f"{confidence:.2f}"
         )
 
-        # Label background
         (text_width, text_height), baseline = (
             cv2.getTextSize(
                 label,

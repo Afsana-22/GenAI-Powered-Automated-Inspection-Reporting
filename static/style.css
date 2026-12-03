@@ -1,13 +1,8 @@
-/* ============================================================
-   GLOBAL
-   ============================================================ */
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
 
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -18,11 +13,6 @@ body {
 
     min-height: 100vh;
 }
-
-
-/* ============================================================
-   HEADER
-   ============================================================ */
 
 header {
     height: 82px;
@@ -40,7 +30,6 @@ header {
     padding: 0 7%;
 }
 
-
 .brand {
     display: flex;
 
@@ -48,7 +37,6 @@ header {
 
     gap: 14px;
 }
-
 
 .brand-icon {
     width: 48px;
@@ -68,7 +56,6 @@ header {
     font-size: 25px;
 }
 
-
 .brand-text h1 {
     font-size: 20px;
 
@@ -77,20 +64,17 @@ header {
     margin-bottom: 4px;
 }
 
-
 .brand-text p {
     font-size: 13px;
 
     color: #7190ad;
 }
 
-
 nav {
     display: flex;
 
     gap: 30px;
 }
-
 
 nav a {
     text-decoration: none;
@@ -102,15 +86,9 @@ nav a {
     font-weight: 600;
 }
 
-
 nav a:hover {
     color: #0877c9;
 }
-
-
-/* ============================================================
-   MAIN
-   ============================================================ */
 
 main {
     width: 86%;
@@ -121,7 +99,6 @@ main {
 
     padding: 32px 0 60px;
 }
-
 
 .section-label {
     color: #0877c9;
@@ -135,7 +112,6 @@ main {
     margin-bottom: 12px;
 }
 
-
 .title {
     font-size: 31px;
 
@@ -143,7 +119,6 @@ main {
 
     color: #173b61;
 }
-
 
 .subtitle {
     color: #66829e;
@@ -153,11 +128,6 @@ main {
     margin-bottom: 30px;
 }
 
-
-/* ============================================================
-   DASHBOARD CARDS
-   ============================================================ */
-
 .cards {
     display: grid;
 
@@ -166,7 +136,6 @@ main {
 
     gap: 25px;
 }
-
 
 .card {
     background: white;
@@ -186,7 +155,6 @@ main {
     transition: 0.2s;
 }
 
-
 .card:hover {
     transform: translateY(-4px);
 
@@ -194,7 +162,6 @@ main {
         0 15px 35px
         rgba(24, 75, 120, 0.14);
 }
-
 
 .icon {
     width: 60px;
@@ -214,28 +181,23 @@ main {
     margin-bottom: 24px;
 }
 
-
 .image-icon {
     background: #e7f3ff;
 }
-
 
 .video-icon {
     background: #eee8ff;
 }
 
-
 .live-icon {
     background: #fff0df;
 }
-
 
 .card h2 {
     font-size: 22px;
 
     margin-bottom: 18px;
 }
-
 
 .card p {
     color: #66829e;
@@ -244,11 +206,6 @@ main {
 
     min-height: 105px;
 }
-
-
-/* ============================================================
-   UPLOAD
-   ============================================================ */
 
 .upload-box {
     margin-top: 15px;
@@ -264,13 +221,11 @@ main {
     background: #fafdff;
 }
 
-
 .upload-box input {
     width: 100%;
 
     margin-top: 10px;
 }
-
 
 .upload-box label {
     display: block;
@@ -280,17 +235,11 @@ main {
     margin-bottom: 5px;
 }
 
-
 .formats {
     font-size: 12px;
 
     color: #849bb1;
 }
-
-
-/* ============================================================
-   BUTTONS
-   ============================================================ */
 
 .button {
     display: block;
@@ -318,13 +267,11 @@ main {
     transition: 0.2s;
 }
 
-
 .button:disabled {
     opacity: 0.5;
 
     cursor: not-allowed;
 }
-
 
 .primary {
     background: #126baa;
@@ -332,11 +279,9 @@ main {
     color: white;
 }
 
-
 .primary:hover {
     background: #09598f;
 }
-
 
 .video-button {
     background: #6d4bc4;
@@ -344,11 +289,9 @@ main {
     color: white;
 }
 
-
 .video-button:hover {
     background: #5636a9;
 }
-
 
 .live-button {
     background: #e8903a;
@@ -356,11 +299,9 @@ main {
     color: white;
 }
 
-
 .live-button:hover {
     background: #cc7625;
 }
-
 
 .stop-button {
     background: #d9534f;
@@ -368,15 +309,9 @@ main {
     color: white;
 }
 
-
 .stop-button:hover {
     background: #b63d39;
 }
-
-
-/* ============================================================
-   FEATURES
-   ============================================================ */
 
 .features {
     margin-top: 15px;
@@ -384,13 +319,11 @@ main {
     list-style: none;
 }
 
-
 .features li {
     margin: 12px 0;
 
     color: #66829e;
 }
-
 
 .features li::before {
     content: "✓";
@@ -401,11 +334,6 @@ main {
 
     margin-right: 10px;
 }
-
-
-/* ============================================================
-   STATUS
-   ============================================================ */
 
 .status {
     margin-top: 18px;
@@ -427,11 +355,6 @@ main {
     font-weight: bold;
 }
 
-
-/* ============================================================
-   PIPELINE
-   ============================================================ */
-
 .pipeline {
     margin-top: 65px;
 
@@ -446,11 +369,6 @@ main {
     letter-spacing: 2px;
 }
 
-
-/* ============================================================
-   WEBCAM PAGE
-   ============================================================ */
-
 .webcam-layout {
     display: grid;
 
@@ -462,7 +380,6 @@ main {
 
     align-items: start;
 }
-
 
 .webcam-card {
     background: white;
@@ -478,7 +395,6 @@ main {
         rgba(24, 75, 120, 0.08);
 }
 
-
 .webcam-header {
     display: flex;
 
@@ -491,7 +407,6 @@ main {
     margin-bottom: 20px;
 }
 
-
 .webcam-header h2 {
     font-size: 21px;
 
@@ -500,13 +415,11 @@ main {
     margin-bottom: 6px;
 }
 
-
 .webcam-header p {
     color: #66829e;
 
     font-size: 14px;
 }
-
 
 .camera-status {
     padding: 9px 14px;
@@ -526,7 +439,6 @@ main {
     white-space: nowrap;
 }
 
-
 .camera-status.active {
     background: #e8f8f1;
 
@@ -534,11 +446,6 @@ main {
 
     color: #087a4f;
 }
-
-
-/* ============================================================
-   CAMERA
-   ============================================================ */
 
 .camera-container {
     position: relative;
@@ -556,7 +463,6 @@ main {
     border: 1px solid #d7e3ed;
 }
 
-
 .camera-container video,
 .camera-container img {
     width: 100%;
@@ -568,16 +474,13 @@ main {
     background: #edf3f8;
 }
 
-
 .camera-container video {
     display: none;
 }
 
-
 .camera-container img {
     display: none;
 }
-
 
 .camera-placeholder {
     position: absolute;
@@ -596,7 +499,6 @@ main {
 
     padding: 30px;
 }
-
 
 .placeholder-icon {
     width: 75px;
@@ -618,24 +520,17 @@ main {
     margin-bottom: 18px;
 }
 
-
 .camera-placeholder h3 {
     color: #173b61;
 
     margin-bottom: 8px;
 }
 
-
 .camera-placeholder p {
     color: #66829e;
 
     font-size: 14px;
 }
-
-
-/* ============================================================
-   CAMERA BUTTONS
-   ============================================================ */
 
 .camera-buttons {
     display: grid;
@@ -645,15 +540,9 @@ main {
     gap: 15px;
 }
 
-
 .camera-buttons .button {
     margin-top: 18px;
 }
-
-
-/* ============================================================
-   WEBCAM ERROR
-   ============================================================ */
 
 .webcam-error {
     margin-top: 12px;
@@ -666,11 +555,6 @@ main {
 
     min-height: 18px;
 }
-
-
-/* ============================================================
-   LIVE INDICATOR
-   ============================================================ */
 
 .live-indicator {
     display: inline-flex;
@@ -698,7 +582,6 @@ main {
     margin-bottom: 18px;
 }
 
-
 .live-dot {
     width: 8px;
 
@@ -708,11 +591,6 @@ main {
 
     background: #d9534f;
 }
-
-
-/* ============================================================
-   DETECTION STATUS
-   ============================================================ */
 
 .detection-status {
     padding: 13px;
@@ -732,11 +610,6 @@ main {
     margin-bottom: 18px;
 }
 
-
-/* ============================================================
-   DETECTION COUNTS
-   ============================================================ */
-
 .counts-grid {
     display: grid;
 
@@ -745,7 +618,6 @@ main {
 
     gap: 12px;
 }
-
 
 .count-box {
     background: #fafdff;
@@ -765,7 +637,6 @@ main {
     gap: 10px;
 }
 
-
 .count-box span {
     color: #66829e;
 
@@ -774,17 +645,11 @@ main {
     font-weight: 600;
 }
 
-
 .count-box strong {
     color: #075b9d;
 
     font-size: 20px;
 }
-
-
-/* ============================================================
-   WEBCAM NOTE
-   ============================================================ */
 
 .webcam-note {
     margin-top: 20px;
@@ -798,7 +663,6 @@ main {
     border-radius: 12px;
 }
 
-
 .webcam-note strong {
     display: block;
 
@@ -806,7 +670,6 @@ main {
 
     margin-bottom: 8px;
 }
-
 
 .webcam-note p {
     color: #66829e;
@@ -816,15 +679,9 @@ main {
     font-size: 13px;
 }
 
-
 .webcam-pipeline {
     margin-top: 35px;
 }
-
-
-/* ============================================================
-   HISTORY
-   ============================================================ */
 
 .history-grid {
     display: grid;
@@ -834,7 +691,6 @@ main {
 
     gap: 25px;
 }
-
 
 .history-card {
     background: white;
@@ -852,7 +708,6 @@ main {
     transition: 0.2s;
 }
 
-
 .history-card:hover {
     transform: translateY(-4px);
 
@@ -860,7 +715,6 @@ main {
         0 15px 35px
         rgba(24, 75, 120, 0.14);
 }
-
 
 .history-icon {
     width: 55px;
@@ -882,13 +736,11 @@ main {
     margin-bottom: 18px;
 }
 
-
 .history-card h2 {
     font-size: 19px;
 
     margin-bottom: 10px;
 }
-
 
 .history-card p {
     color: #66829e;
@@ -902,7 +754,6 @@ main {
     min-height: 40px;
 }
 
-
 .history-card small {
     display: block;
 
@@ -913,15 +764,9 @@ main {
     font-size: 12px;
 }
 
-
 .history-button {
     margin-top: 18px;
 }
-
-
-/* ============================================================
-   EMPTY STATE
-   ============================================================ */
 
 .empty-state {
     background: white;
@@ -943,13 +788,11 @@ main {
     margin: 40px auto;
 }
 
-
 .empty-icon {
     font-size: 45px;
 
     margin-bottom: 18px;
 }
-
 
 .empty-state h2 {
     margin-bottom: 10px;
@@ -957,17 +800,11 @@ main {
     color: #173b61;
 }
 
-
 .empty-state p {
     color: #66829e;
 
     margin-bottom: 20px;
 }
-
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
 
 footer {
     width: 100%;
@@ -985,15 +822,9 @@ footer {
     background: white;
 }
 
-
 footer strong {
     color: #075b9d;
 }
-
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
 
 @media(max-width: 1100px) {
 
@@ -1001,11 +832,9 @@ footer strong {
         grid-template-columns: 1fr;
     }
 
-
     .webcam-layout {
         grid-template-columns: 1fr;
     }
-
 
     .history-grid {
         grid-template-columns:
@@ -1013,7 +842,6 @@ footer strong {
     }
 
 }
-
 
 @media(max-width: 700px) {
 
@@ -1029,42 +857,34 @@ footer strong {
         gap: 15px;
     }
 
-
     nav {
         gap: 20px;
     }
-
 
     main {
         width: 92%;
     }
 
-
     .title {
         font-size: 26px;
     }
 
-
     .camera-container {
         min-height: 300px;
     }
-
 
     .camera-container video,
     .camera-container img {
         height: 300px;
     }
 
-
     .camera-buttons {
         grid-template-columns: 1fr;
     }
 
-
     .history-grid {
         grid-template-columns: 1fr;
     }
-
 
     .webcam-header {
         flex-direction: column;

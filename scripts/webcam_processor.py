@@ -1,9 +1,7 @@
 import cv2
 from ultralytics import YOLO
 
-
 MODEL_PATH = "models/best.pt"
-
 
 class WebcamProcessor:
 
@@ -32,7 +30,6 @@ class WebcamProcessor:
 
             frame_count += 1
 
-            # Process every 3rd frame to reduce GPU load
             if frame_count % 3 == 0:
 
                 results = self.model.predict(
@@ -48,7 +45,6 @@ class WebcamProcessor:
             else:
                 annotated_frame = frame
 
-            # Encode frame as JPEG
             success, buffer = cv2.imencode(
                 ".jpg",
                 annotated_frame
@@ -59,7 +55,6 @@ class WebcamProcessor:
 
             frame_bytes = buffer.tobytes()
 
-            # Send frame to Flask
             yield (
                 b"--frame\r\n"
                 b"Content-Type: image/jpeg\r\n\r\n"

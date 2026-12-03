@@ -2,9 +2,7 @@ from detector import ConstructionDetector
 import json
 from pathlib import Path
 
-
 IMAGE_PATH = "uploads/test_image1.jpg"
-
 
 def main():
 
@@ -52,7 +50,6 @@ def main():
 
     print("\nSaved:")
     print("results/detection_result.json")
-
 
 if __name__ == "__main__":
     main()

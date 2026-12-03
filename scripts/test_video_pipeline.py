@@ -6,11 +6,6 @@ from scripts.event_engine import InspectionEventEngine
 from scripts.vlm_analyzer import analyze_construction_image
 from scripts.report_generator import generate_pdf_report
 
-
-# ==========================================================
-# PATHS
-# ==========================================================
-
 VIDEO_FILE = "uploads/videos/test_video.mp4"
 
 RESULTS_DIR = Path("results")
@@ -41,11 +36,6 @@ REPORT_FILE = (
     "video_inspection_report.pdf"
 )
 
-
-# ==========================================================
-# CHECK VIDEO
-# ==========================================================
-
 if not Path(VIDEO_FILE).exists():
 
     raise FileNotFoundError(
@@ -53,11 +43,6 @@ if not Path(VIDEO_FILE).exists():
         "Place a test video at:\n"
         "uploads/videos/test_video.mp4"
     )
-
-
-# ==========================================================
-# PROCESS VIDEO
-# ==========================================================
 
 print("\n" + "=" * 60)
 print("STEP 1 - VIDEO PROCESSING")
@@ -75,17 +60,9 @@ detection_result = processor.process_video(
     KEY_FRAME
 )
 
-
-# ==========================================================
-# GENERATE EVENTS
-# ==========================================================
-
 print("\n" + "=" * 60)
 print("STEP 2 - INSPECTION EVENTS")
 print("=" * 60)
-
-# For the current event engine, use the
-# maximum simultaneous count observed in a frame.
 
 event_detection_result = detection_result.copy()
 
@@ -107,11 +84,6 @@ print(
         indent=4
     )
 )
-
-
-# ==========================================================
-# QWEN ANALYSIS
-# ==========================================================
 
 print("\n" + "=" * 60)
 print("STEP 3 - QWEN2.5-VL ANALYSIS")
@@ -150,11 +122,6 @@ else:
         events
     )
 
-
-# ==========================================================
-# SAVE QWEN RESULT
-# ==========================================================
-
 with open(
     VLM_FILE,
     "w",
@@ -168,15 +135,9 @@ with open(
         ensure_ascii=False
     )
 
-
 print(
     f"Qwen result saved to:\n{VLM_FILE}"
 )
-
-
-# ==========================================================
-# GENERATE PDF
-# ==========================================================
 
 print("\n" + "=" * 60)
 print("STEP 4 - PDF REPORT")
@@ -188,11 +149,6 @@ generate_pdf_report(
     events,
     vlm_analysis
 )
-
-
-# ==========================================================
-# FINAL RESULT
-# ==========================================================
 
 print("\n" + "=" * 60)
 print("VIDEO INSPECTION PIPELINE COMPLETED")

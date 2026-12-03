@@ -23,9 +23,6 @@
 
 <body>
 
-
-<!-- ================= HEADER ================= -->
-
 <header>
 
     <div class="brand">
@@ -48,7 +45,6 @@
 
     </div>
 
-
     <nav>
 
         <a href="/">
@@ -62,10 +58,6 @@
     </nav>
 
 </header>
-
-
-
-<!-- ================= MAIN ================= -->
 
 <main>
 
@@ -82,12 +74,7 @@
         and PPE conditions in real time.
     </p>
 
-
-
-    <!-- ================= WEBCAM CARD ================= -->
-
     <div class="webcam-layout">
-
 
         <div class="webcam-card">
 
@@ -105,7 +92,6 @@
 
                 </div>
 
-
                 <div
                     id="connectionStatus"
                     class="camera-status"
@@ -117,9 +103,6 @@
 
             </div>
 
-
-            <!-- Camera area -->
-
             <div class="camera-container">
 
                 <video
@@ -128,12 +111,10 @@
                     playsinline
                 ></video>
 
-
                 <img
                     id="annotatedFrame"
                     alt="Live detection"
                 >
-
 
                 <div
                     id="cameraPlaceholder"
@@ -156,9 +137,6 @@
 
             </div>
 
-
-            <!-- Buttons -->
-
             <div class="camera-buttons">
 
                 <button
@@ -171,7 +149,6 @@
                     📹 Start Camera
 
                 </button>
-
 
                 <button
                     id="stopButton"
@@ -187,17 +164,12 @@
 
             </div>
 
-
             <div
                 id="errorMessage"
                 class="webcam-error"
             ></div>
 
         </div>
-
-
-
-        <!-- ================= DETECTION PANEL ================= -->
 
         <div class="webcam-card detection-card">
 
@@ -217,7 +189,6 @@
 
             </div>
 
-
             <div class="live-indicator">
 
                 <span class="live-dot"></span>
@@ -225,7 +196,6 @@
                 LIVE YOLO DETECTION
 
             </div>
-
 
             <div
                 id="detectionStatus"
@@ -235,7 +205,6 @@
                 Waiting for camera...
 
             </div>
-
 
             <div
                 id="countsContainer"
@@ -254,7 +223,6 @@
 
                 </div>
 
-
                 <div class="count-box">
 
                     <span>
@@ -266,7 +234,6 @@
                     </strong>
 
                 </div>
-
 
                 <div class="count-box">
 
@@ -280,7 +247,6 @@
 
                 </div>
 
-
                 <div class="count-box">
 
                     <span>
@@ -292,7 +258,6 @@
                     </strong>
 
                 </div>
-
 
                 <div class="count-box">
 
@@ -306,7 +271,6 @@
 
                 </div>
 
-
                 <div class="count-box">
 
                     <span>
@@ -318,7 +282,6 @@
                     </strong>
 
                 </div>
-
 
                 <div class="count-box">
 
@@ -332,7 +295,6 @@
 
                 </div>
 
-
                 <div class="count-box">
 
                     <span>
@@ -345,7 +307,6 @@
 
                 </div>
 
-
                 <div class="count-box">
 
                     <span>
@@ -357,7 +318,6 @@
                     </strong>
 
                 </div>
-
 
                 <div class="count-box">
 
@@ -372,7 +332,6 @@
                 </div>
 
             </div>
-
 
             <div class="webcam-note">
 
@@ -392,17 +351,11 @@
 
     </div>
 
-
-
-    <!-- ================= PIPELINE ================= -->
-
     <div class="pipeline webcam-pipeline">
         LIVE CAMERA → YOLO DETECTION → PPE MONITORING
     </div>
 
 </main>
-
-
 
 <script>
 
@@ -440,11 +393,6 @@ const detectionStatus =
 const errorMessage =
     document.getElementById("errorMessage");
 
-
-// ============================================================
-// START CAMERA
-// ============================================================
-
 async function startCamera() {
 
     errorMessage.textContent = "";
@@ -462,7 +410,6 @@ async function startCamera() {
 
         }
 
-
         stream =
             await navigator.mediaDevices.getUserMedia({
 
@@ -478,11 +425,9 @@ async function startCamera() {
                 audio: false
             });
 
-
         video.srcObject = stream;
 
         cameraRunning = true;
-
 
         video.style.display = "block";
 
@@ -490,11 +435,9 @@ async function startCamera() {
 
         placeholder.style.display = "none";
 
-
         startButton.disabled = true;
 
         stopButton.disabled = false;
-
 
         connectionStatus.textContent =
             "Camera Active";
@@ -503,12 +446,8 @@ async function startCamera() {
             "active"
         );
 
-
         detectionStatus.textContent =
             "Starting YOLO detection...";
-
-
-        // Give browser time to start video
 
         setTimeout(
             function() {
@@ -524,7 +463,6 @@ async function startCamera() {
             },
             1000
         );
-
 
     } catch (error) {
 
@@ -545,15 +483,9 @@ async function startCamera() {
 
 }
 
-
-// ============================================================
-// STOP CAMERA
-// ============================================================
-
 function stopCamera() {
 
     cameraRunning = false;
-
 
     if (detectionTimer !== null) {
 
@@ -564,7 +496,6 @@ function stopCamera() {
         detectionTimer = null;
 
     }
-
 
     if (stream) {
 
@@ -580,9 +511,7 @@ function stopCamera() {
 
     }
 
-
     video.srcObject = null;
-
 
     video.style.display = "none";
 
@@ -590,11 +519,9 @@ function stopCamera() {
 
     placeholder.style.display = "flex";
 
-
     startButton.disabled = false;
 
     stopButton.disabled = true;
-
 
     connectionStatus.textContent =
         "Camera Off";
@@ -603,16 +530,10 @@ function stopCamera() {
         "active"
     );
 
-
     detectionStatus.textContent =
         "Camera stopped.";
 
 }
-
-
-// ============================================================
-// SEND FRAME TO FLASK
-// ============================================================
 
 async function sendFrame() {
 
@@ -620,11 +541,9 @@ async function sendFrame() {
         return;
     }
 
-
     if (detectionBusy) {
         return;
     }
-
 
     if (
         video.readyState
@@ -633,9 +552,7 @@ async function sendFrame() {
         return;
     }
 
-
     detectionBusy = true;
-
 
     try {
 
@@ -645,10 +562,8 @@ async function sendFrame() {
         canvas.height =
             video.videoHeight;
 
-
         const context =
             canvas.getContext("2d");
-
 
         context.drawImage(
             video,
@@ -657,7 +572,6 @@ async function sendFrame() {
             canvas.width,
             canvas.height
         );
-
 
         canvas.toBlob(
             async function(blob) {
@@ -670,17 +584,14 @@ async function sendFrame() {
 
                 }
 
-
                 const formData =
                     new FormData();
-
 
                 formData.append(
                     "frame",
                     blob,
                     "webcam.jpg"
                 );
-
 
                 try {
 
@@ -693,10 +604,8 @@ async function sendFrame() {
                             }
                         );
 
-
                     const data =
                         await response.json();
-
 
                     if (
                         !response.ok
@@ -710,11 +619,6 @@ async function sendFrame() {
 
                     }
 
-
-                    // ------------------------------------------------
-                    // SHOW ANNOTATED FRAME
-                    // ------------------------------------------------
-
                     annotatedFrame.src =
                         data.image;
 
@@ -724,19 +628,12 @@ async function sendFrame() {
                     video.style.display =
                         "none";
 
-
-                    // ------------------------------------------------
-                    // UPDATE COUNTS
-                    // ------------------------------------------------
-
                     updateCounts(
                         data.counts
                     );
 
-
                     detectionStatus.textContent =
                         "YOLO detection running";
-
 
                 } catch (error) {
 
@@ -752,7 +649,6 @@ async function sendFrame() {
 
                 }
 
-
                 detectionBusy = false;
 
             },
@@ -761,7 +657,6 @@ async function sendFrame() {
 
             0.75
         );
-
 
     } catch (error) {
 
@@ -773,11 +668,6 @@ async function sendFrame() {
 
 }
 
-
-// ============================================================
-// UPDATE COUNTS
-// ============================================================
-
 function updateCounts(counts) {
 
     document.getElementById(
@@ -785,54 +675,45 @@ function updateCounts(counts) {
     ).textContent =
         counts["Person"] || 0;
 
-
     document.getElementById(
         "countHardhat"
     ).textContent =
         counts["Hardhat"] || 0;
-
 
     document.getElementById(
         "countVest"
     ).textContent =
         counts["Safety Vest"] || 0;
 
-
     document.getElementById(
         "countNoHardhat"
     ).textContent =
         counts["NO-Hardhat"] || 0;
-
 
     document.getElementById(
         "countNoVest"
     ).textContent =
         counts["NO-Safety Vest"] || 0;
 
-
     document.getElementById(
         "countMask"
     ).textContent =
         counts["Mask"] || 0;
-
 
     document.getElementById(
         "countNoMask"
     ).textContent =
         counts["NO-Mask"] || 0;
 
-
     document.getElementById(
         "countMachinery"
     ).textContent =
         counts["machinery"] || 0;
 
-
     document.getElementById(
         "countVehicle"
     ).textContent =
         counts["vehicle"] || 0;
-
 
     document.getElementById(
         "countCone"
@@ -842,7 +723,6 @@ function updateCounts(counts) {
 }
 
 </script>
-
 
 </body>
 

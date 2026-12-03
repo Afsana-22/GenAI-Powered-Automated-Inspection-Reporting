@@ -1,13 +1,8 @@
-
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 from ultralytics import YOLO
-
-# ============================================================
-# Construction Inspection - Actual YOLO Performance Evaluation
-# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -29,14 +24,12 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 plt.rcParams["figure.figsize"] = (9, 5)
 plt.rcParams["axes.grid"] = True
 
-
 def find_column(df, candidates):
     """Find a column despite spaces or capitalization differences."""
     for col in df.columns:
         if col.strip().lower() in [x.lower() for x in candidates]:
             return col
     return None
-
 
 def plot_training_history():
     """Plot real training metrics from YOLO's results.csv."""
@@ -59,7 +52,6 @@ def plot_training_history():
         if epoch_col else np.arange(1, len(df) + 1)
     )
 
-    # 1. Precision, Recall and mAP curves
     metrics = {
         "Precision": ["metrics/precision(B)", "metrics/precision"],
         "Recall": ["metrics/recall(B)", "metrics/recall"],
@@ -87,7 +79,6 @@ def plot_training_history():
         plt.savefig(OUTPUT_DIR / "training_metrics.png", dpi=300)
     plt.close()
 
-    # 2. Training and validation losses
     loss_candidates = {
         "Training Box Loss": ["train/box_loss"],
         "Validation Box Loss": ["val/box_loss"],
@@ -118,7 +109,6 @@ def plot_training_history():
 
     print("Training-history plots saved.")
 
-
 def evaluate_saved_model():
     """Evaluate best.pt on the configured validation split."""
 
@@ -141,7 +131,6 @@ def evaluate_saved_model():
         exist_ok=True
     )
 
-    # These values are calculated from this evaluation.
     box = results.box
 
     measured = {
@@ -156,7 +145,6 @@ def evaluate_saved_model():
     for name, value in measured.items():
         print(f"{name:15s}: {value:.4f} ({value * 100:.2f}%)")
 
-    # Save measured values for the project report.
     metrics_df = pd.DataFrame(
         [{"Metric": key, "Score": value, "Percentage": value * 100}
          for key, value in measured.items()]
@@ -165,7 +153,6 @@ def evaluate_saved_model():
         OUTPUT_DIR / "validation_metrics.csv", index=False
     )
 
-    # Plot fresh evaluation metrics.
     plt.figure()
     bars = plt.bar(list(measured.keys()), list(measured.values()))
     plt.title("Trained YOLOv8 Model - Validation Performance")
@@ -194,7 +181,6 @@ def evaluate_saved_model():
     print(OUTPUT_DIR / "actual_validation_metrics.png")
     print("Metric values saved in:")
     print(OUTPUT_DIR / "validation_metrics.csv")
-
 
 if __name__ == "__main__":
     plot_training_history()

@@ -189,10 +189,6 @@ def call_ollama(prompt, image_paths):
 
     return normalize_analysis(result)
 
-# ---------------------------------------------------------
-# IMAGE ANALYSIS
-# Keep this function for the existing image-inspection route.
-# ---------------------------------------------------------
 def analyze_construction_image(image_path, detection_result, events):
     """Analyze a single construction image."""
 
@@ -251,11 +247,6 @@ Do not use Markdown or code fences.
 
     return call_ollama(prompt, [image_path])
 
-# ---------------------------------------------------------
-# VIDEO ANALYSIS
-# This is a separate function for the video-inspection route.
-# It accepts representative frames extracted from the video.
-# ---------------------------------------------------------
 def analyze_construction_video(
     frame_paths,
     detection_result,
@@ -275,7 +266,6 @@ def analyze_construction_video(
             "No video frames were available for AI analysis."
         )
 
-    # Keep the model request small.
     selected_frames = frame_paths[:4]
 
     source_type = detection_result.get("source_type", "video")

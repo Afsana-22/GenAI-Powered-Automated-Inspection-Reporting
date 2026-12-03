@@ -23,9 +23,6 @@
 
 <body>
 
-
-<!-- ================= HEADER ================= -->
-
 <header>
 
     <div class="brand">
@@ -48,7 +45,6 @@
 
     </div>
 
-
     <nav>
 
         <a href="/">
@@ -63,10 +59,6 @@
 
 </header>
 
-
-
-<!-- ================= MAIN ================= -->
-
 <main>
 
     <div class="section-label">
@@ -80,8 +72,6 @@
     <p class="subtitle">
         View previously generated construction inspection reports.
     </p>
-
-
 
     {% if reports %}
 
@@ -107,7 +97,6 @@
                 {{ report.timestamp }}
             </small>
 
-
             <a
                 href="{{ url_for('image_report', filename=report.name) }}"
                 target="_blank"
@@ -124,9 +113,7 @@
 
     </div>
 
-
     {% else %}
-
 
     <div class="empty-state">
 
@@ -154,14 +141,9 @@
 
     </div>
 
-
     {% endif %}
 
 </main>
-
-
-
-<!-- ================= FOOTER ================= -->
 
 <footer>
 
@@ -176,7 +158,6 @@
     Inspection History
 
 </footer>
-
 
 </body>
 

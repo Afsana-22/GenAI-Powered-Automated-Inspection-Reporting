@@ -15,18 +15,8 @@ import json
 import uuid
 import threading
 
-
-# ============================================================
-# FLASK APPLICATION
-# ============================================================
-
 app = Flask(__name__)
 app.secret_key = "construction-inspection-secret-key"
-
-
-# ============================================================
-# PATHS
-# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -40,22 +30,12 @@ RESULT_FOLDER = BASE_DIR / "results"
 VIDEO_RESULT_FOLDER = RESULT_FOLDER / "videos"
 REPORT_FOLDER = RESULT_FOLDER / "reports"
 
-
-# ============================================================
-# CREATE FOLDERS
-# ============================================================
-
 IMAGE_UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 VIDEO_UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 
 RESULT_FOLDER.mkdir(parents=True, exist_ok=True)
 VIDEO_RESULT_FOLDER.mkdir(parents=True, exist_ok=True)
 REPORT_FOLDER.mkdir(parents=True, exist_ok=True)
-
-
-# ============================================================
-# ALLOWED FILE TYPES
-# ============================================================
 
 ALLOWED_IMAGE_EXTENSIONS = {
     "jpg", "jpeg", "png", "webp"
@@ -65,17 +45,7 @@ ALLOWED_VIDEO_EXTENSIONS = {
     "mp4", "avi", "mov", "mkv"
 }
 
-
-# ============================================================
-# VIDEO JOB STATUS
-# ============================================================
-
 VIDEO_JOBS = {}
-
-
-# ============================================================
-# HELPERS
-# ============================================================
 
 def allowed_file(filename, allowed_extensions):
 
@@ -86,13 +56,11 @@ def allowed_file(filename, allowed_extensions):
 
     return extension in allowed_extensions
 
-
 def unique_filename(filename):
 
     extension = Path(filename).suffix.lower()
 
     return f"{uuid.uuid4().hex}{extension}"
-
 
 def load_json(filepath, default=None):
 
@@ -120,7 +88,6 @@ def load_json(filepath, default=None):
 
         return default
 
-
 def save_json(data, filepath):
 
     with open(
@@ -136,22 +103,12 @@ def save_json(data, filepath):
             ensure_ascii=False
         )
 
-
-# ============================================================
-# HOME
-# ============================================================
-
 @app.route("/")
 def index():
 
     return render_template(
         "index.html"
     )
-
-
-# ============================================================
-# IMAGE INSPECTION
-# ============================================================
 
 @app.route("/analyze", methods=["POST"])
 def analyze():
@@ -207,10 +164,6 @@ def analyze():
         print("IMAGE INSPECTION")
         print("=" * 70)
 
-        # ----------------------------------------------------
-        # YOLO
-        # ----------------------------------------------------
-
         from scripts.detector import (
             ConstructionDetector
         )
@@ -220,10 +173,6 @@ def analyze():
         detection_result = detector.detect(
             str(image_path)
         )
-
-        # ----------------------------------------------------
-        # EVENTS
-        # ----------------------------------------------------
 
         try:
 
@@ -249,10 +198,6 @@ def analyze():
             event_result = {
                 "events": []
             }
-
-        # ----------------------------------------------------
-        # QWEN
-        # ----------------------------------------------------
 
         try:
 
@@ -282,10 +227,6 @@ def analyze():
                     str(error)
             }
 
-        # ----------------------------------------------------
-        # SAVE JSON FILES
-        # ----------------------------------------------------
-
         save_json(
             detection_result,
             RESULT_FOLDER /
@@ -303,10 +244,6 @@ def analyze():
             RESULT_FOLDER /
             f"vlm_{uuid.uuid4().hex[:10]}.json"
         )
-
-        # ----------------------------------------------------
-        # REPORT
-        # ----------------------------------------------------
 
         report_name = (
             "inspection_report_"
@@ -343,10 +280,6 @@ def analyze():
                 error
             )
 
-        # ----------------------------------------------------
-        # ANNOTATED IMAGE
-        # ----------------------------------------------------
-
         annotated_image = (
             RESULT_FOLDER /
             "annotated_inspection_image.jpg"
@@ -382,11 +315,6 @@ def analyze():
             url_for("index")
         )
 
-
-# ============================================================
-# ORIGINAL IMAGE
-# ============================================================
-
 @app.route("/image/original/<filename>")
 def image_original(filename):
 
@@ -405,11 +333,6 @@ def image_original(filename):
         str(IMAGE_UPLOAD_FOLDER),
         filename
     )
-
-
-# ============================================================
-# ANNOTATED IMAGE
-# ============================================================
 
 @app.route("/image/output")
 def image_output():
@@ -431,11 +354,6 @@ def image_output():
         "annotated_inspection_image.jpg"
     )
 
-
-# ============================================================
-# IMAGE REPORT
-# ============================================================
-
 @app.route("/reports/<filename>")
 def reports(filename):
 
@@ -455,27 +373,14 @@ def reports(filename):
         filename
     )
 
-
-# ============================================================
-# VIDEO UPLOAD PAGE
-# ============================================================
-
 @app.route("/video", methods=["GET", "POST"])
 def video_inspection():
-
-    # --------------------------------------------------------
-    # GET
-    # --------------------------------------------------------
 
     if request.method == "GET":
 
         return render_template(
             "video.html"
         )
-
-    # --------------------------------------------------------
-    # CHECK VIDEO
-    # --------------------------------------------------------
 
     if "video" not in request.files:
 
@@ -515,10 +420,6 @@ def video_inspection():
 
     try:
 
-        # ----------------------------------------------------
-        # SAVE VIDEO
-        # ----------------------------------------------------
-
         filename = unique_filename(
             video.filename
         )
@@ -530,10 +431,6 @@ def video_inspection():
         video.save(
             str(video_path)
         )
-
-        # ----------------------------------------------------
-        # CREATE JOB
-        # ----------------------------------------------------
 
         job_id = uuid.uuid4().hex
 
@@ -549,10 +446,6 @@ def video_inspection():
             "error": None
         }
 
-        # ----------------------------------------------------
-        # START BACKGROUND THREAD
-        # ----------------------------------------------------
-
         thread = threading.Thread(
 
             target=run_video_job,
@@ -566,10 +459,6 @@ def video_inspection():
         )
 
         thread.start()
-
-        # ----------------------------------------------------
-        # SEND USER TO PROCESSING PAGE
-        # ----------------------------------------------------
 
         return redirect(
             url_for(
@@ -593,11 +482,6 @@ def video_inspection():
             url_for("index")
         )
 
-
-# ============================================================
-# BACKGROUND VIDEO PROCESSING
-# ============================================================
-
 def run_video_job(job_id, video_path):
 
     try:
@@ -613,10 +497,6 @@ def run_video_job(job_id, video_path):
 
             "error": None
         }
-
-        # ----------------------------------------------------
-        # EXISTING WORKING VIDEO PIPELINE
-        # ----------------------------------------------------
 
         from scripts.video_inspection import (
             process_video
@@ -650,10 +530,6 @@ def run_video_job(job_id, video_path):
             "error": None
         }
 
-        # ----------------------------------------------------
-        # EXISTING OUTPUTS
-        # ----------------------------------------------------
-
         annotated_video = (
             VIDEO_RESULT_FOLDER /
             "annotated_video.mp4"
@@ -664,10 +540,6 @@ def run_video_job(job_id, video_path):
             raise RuntimeError(
                 "Annotated video was not created."
             )
-
-        # ----------------------------------------------------
-        # VIDEO EVENTS
-        # ----------------------------------------------------
 
         video_events = (
             RESULT_FOLDER /
@@ -688,10 +560,6 @@ def run_video_job(job_id, video_path):
                 "error": None
             }
 
-        # ----------------------------------------------------
-        # CHECK EXISTING QWEN RESULT
-        # ----------------------------------------------------
-
         video_vlm = (
             RESULT_FOLDER /
             "video_vlm_result.json"
@@ -701,10 +569,6 @@ def run_video_job(job_id, video_path):
             RESULT_FOLDER /
             "video_inspection_report.pdf"
         )
-
-        # ----------------------------------------------------
-        # FINISHED
-        # ----------------------------------------------------
 
         VIDEO_JOBS[job_id] = {
 
@@ -744,11 +608,6 @@ def run_video_job(job_id, video_path):
                 str(error)
         }
 
-
-# ============================================================
-# VIDEO PROCESSING PAGE
-# ============================================================
-
 @app.route("/video/processing/<job_id>")
 def video_processing(job_id):
 
@@ -766,11 +625,6 @@ def video_processing(job_id):
         "video_processing.html",
         job_id=job_id
     )
-
-
-# ============================================================
-# VIDEO JOB STATUS API
-# ============================================================
 
 @app.route("/video/status/<job_id>")
 def video_status(job_id):
@@ -793,11 +647,6 @@ def video_status(job_id):
         }), 404
 
     return jsonify(job)
-
-
-# ============================================================
-# VIDEO RESULT
-# ============================================================
 
 @app.route("/video/result/<job_id>")
 def video_result(job_id):
@@ -873,22 +722,12 @@ def video_result(job_id):
             video_report.exists()
     )
 
-
-# ============================================================
-# VIDEO PAGE
-# ============================================================
-
 @app.route("/video/page")
 def video_page():
 
     return render_template(
         "video.html"
     )
-
-
-# ============================================================
-# ANNOTATED VIDEO
-# ============================================================
 
 @app.route("/video/output")
 def video_output():
@@ -914,11 +753,6 @@ def video_output():
         mimetype="video/mp4"
     )
 
-
-# ============================================================
-# VIDEO KEY FRAME
-# ============================================================
-
 @app.route("/video/key-frame")
 def video_key_frame():
 
@@ -940,11 +774,6 @@ def video_key_frame():
 
         "video_key_frame.jpg"
     )
-
-
-# ============================================================
-# VIDEO REPORT
-# ============================================================
 
 @app.route("/video/report")
 def video_report():
@@ -970,11 +799,6 @@ def video_report():
         mimetype="application/pdf"
     )
 
-
-# ============================================================
-# VIDEO DETECTION JSON
-# ============================================================
-
 @app.route("/video/detection-json")
 def video_detection_json():
 
@@ -998,11 +822,6 @@ def video_detection_json():
 
         mimetype="application/json"
     )
-
-
-# ============================================================
-# HISTORY
-# ============================================================
 
 @app.route("/history")
 def history():
@@ -1039,11 +858,6 @@ def history():
         reports=reports
     )
 
-
-# ============================================================
-# HEALTH CHECK
-# ============================================================
-
 @app.route("/health")
 def health():
 
@@ -1073,11 +887,6 @@ def health():
         "timestamp":
             datetime.now().isoformat()
     })
-
-
-# ============================================================
-# RUN
-# ============================================================
 
 if __name__ == "__main__":
 

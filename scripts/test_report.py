@@ -4,11 +4,6 @@ from pathlib import Path
 from scripts.event_engine import InspectionEventEngine
 from scripts.report_generator import generate_pdf_report
 
-
-# --------------------------------------------------
-# File paths
-# --------------------------------------------------
-
 DETECTION_FILE = "results/detection_result.json"
 VLM_FILE = "results/vlm_result.json"
 
@@ -16,11 +11,6 @@ OUTPUT_FILE = (
     "results/"
     "construction_inspection_report.pdf"
 )
-
-
-# --------------------------------------------------
-# Load YOLO detection result
-# --------------------------------------------------
 
 print("\nLoading YOLO detection results...")
 
@@ -36,11 +26,6 @@ print(
     "YOLO detection results loaded."
 )
 
-
-# --------------------------------------------------
-# Generate inspection events
-# --------------------------------------------------
-
 print("\nGenerating inspection events...")
 
 event_engine = InspectionEventEngine()
@@ -52,11 +37,6 @@ events = event_engine.generate_events(
 print(
     "Inspection events generated."
 )
-
-
-# --------------------------------------------------
-# Load Qwen analysis
-# --------------------------------------------------
 
 print("\nLoading Qwen analysis...")
 
@@ -72,11 +52,6 @@ print(
     "Qwen analysis loaded."
 )
 
-
-# --------------------------------------------------
-# Generate PDF
-# --------------------------------------------------
-
 print("\nGenerating inspection report...")
 
 generate_pdf_report(
@@ -85,11 +60,6 @@ generate_pdf_report(
     events,
     vlm_analysis
 )
-
-
-# --------------------------------------------------
-# Verify file
-# --------------------------------------------------
 
 if Path(OUTPUT_FILE).exists():
 

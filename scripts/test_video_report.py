@@ -3,7 +3,6 @@ from pathlib import Path
 
 from scripts.report_generator import generate_pdf_report
 
-
 DETECTION_FILE = (
     "results/video_detection_result.json"
 )
@@ -28,15 +27,9 @@ OUTPUT_FILE = (
     "results/video_construction_inspection_report.pdf"
 )
 
-
 print("=" * 60)
 print("VIDEO INSPECTION REPORT GENERATION")
 print("=" * 60)
-
-
-# ---------------------------------------------------------
-# CHECK FILES
-# ---------------------------------------------------------
 
 required_files = [
     DETECTION_FILE,
@@ -54,14 +47,8 @@ for file_path in required_files:
             f"Required file not found: {file_path}"
         )
 
-
 print()
 print("All required files found.")
-
-
-# ---------------------------------------------------------
-# LOAD YOLO
-# ---------------------------------------------------------
 
 print()
 print("Loading YOLO video results...")
@@ -76,11 +63,6 @@ with open(
 
 print("YOLO results loaded.")
 
-
-# ---------------------------------------------------------
-# LOAD EVENTS
-# ---------------------------------------------------------
-
 print()
 print("Loading inspection events...")
 
@@ -93,11 +75,6 @@ with open(
     events = json.load(file)
 
 print("Inspection events loaded.")
-
-
-# ---------------------------------------------------------
-# LOAD QWEN
-# ---------------------------------------------------------
 
 print()
 print("Loading Qwen2.5-VL analysis...")
@@ -112,11 +89,6 @@ with open(
 
 print("Qwen analysis loaded.")
 
-
-# ---------------------------------------------------------
-# GENERATE REPORT
-# ---------------------------------------------------------
-
 print()
 print("Generating final video inspection report...")
 
@@ -128,7 +100,6 @@ generate_pdf_report(
     key_frame_path=KEY_FRAME_FILE,
     annotated_video_path=ANNOTATED_VIDEO_FILE
 )
-
 
 print()
 print("=" * 60)

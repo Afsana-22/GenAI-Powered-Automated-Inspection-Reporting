@@ -5,9 +5,7 @@ from collections import Counter
 
 from ultralytics import YOLO
 
-
 MODEL_PATH = "models/best.pt"
-
 
 class VideoProcessor:
 
@@ -44,10 +42,6 @@ class VideoProcessor:
                 f"Could not open video: {video_path}"
             )
 
-        # -----------------------------------------
-        # Video information
-        # -----------------------------------------
-
         fps = cap.get(cv2.CAP_PROP_FPS)
 
         width = int(
@@ -74,10 +68,6 @@ class VideoProcessor:
         print(f"Total frames: {total_frames}")
         print(f"Duration: {duration:.2f} seconds")
 
-        # -----------------------------------------
-        # Output video
-        # -----------------------------------------
-
         fourcc = cv2.VideoWriter_fourcc(
             *"mp4v"
         )
@@ -89,10 +79,6 @@ class VideoProcessor:
             (width, height)
         )
 
-        # -----------------------------------------
-        # Detection storage
-        # -----------------------------------------
-
         all_detections = []
 
         class_counter = Counter()
@@ -102,10 +88,6 @@ class VideoProcessor:
 
         best_frame = None
         best_detection_count = 0
-
-        # -----------------------------------------
-        # Process video
-        # -----------------------------------------
 
         while True:
 
@@ -118,7 +100,6 @@ class VideoProcessor:
 
             annotated_frame = frame.copy()
 
-            # Process only selected frames
             if frame_number % self.frame_skip == 0:
 
                 processed_frames += 1
@@ -134,10 +115,6 @@ class VideoProcessor:
                 result = results[0]
 
                 frame_detection_count = 0
-
-                # ---------------------------------
-                # Extract detections
-                # ---------------------------------
 
                 if result.boxes is not None:
 
@@ -183,15 +160,7 @@ class VideoProcessor:
 
                         frame_detection_count += 1
 
-                # ---------------------------------
-                # Annotate frame
-                # ---------------------------------
-
                 annotated_frame = result.plot()
-
-                # ---------------------------------
-                # Select representative frame
-                # ---------------------------------
 
                 if (
                     frame_detection_count
@@ -206,15 +175,10 @@ class VideoProcessor:
                         annotated_frame.copy()
                     )
 
-            # Write frame to output video
             writer.write(annotated_frame)
 
         cap.release()
         writer.release()
-
-        # -----------------------------------------
-        # Save representative frame
-        # -----------------------------------------
 
         if best_frame is not None:
 
@@ -223,18 +187,7 @@ class VideoProcessor:
                 best_frame
             )
 
-        # -----------------------------------------
-        # Convert detection counts
-        # -----------------------------------------
-
         counts = dict(class_counter)
-
-        # Important:
-        # Counts here represent detections across
-        # processed video frames, NOT unique objects.
-        #
-        # We therefore also provide maximum count
-        # observed in a single frame.
 
         max_frame_counts = {}
 
@@ -263,10 +216,6 @@ class VideoProcessor:
                     ),
                     count
                 )
-
-        # -----------------------------------------
-        # Final detection result
-        # -----------------------------------------
 
         detection_result = {
 
@@ -298,10 +247,6 @@ class VideoProcessor:
             "detections":
                 all_detections
         }
-
-        # -----------------------------------------
-        # Save JSON
-        # -----------------------------------------
 
         with open(
             detection_json_path,

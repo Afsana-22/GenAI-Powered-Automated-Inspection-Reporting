@@ -174,7 +174,6 @@ const icon =
 const loader =
     document.getElementById("loader");
 
-
 async function checkStatus() {
 
     try {
@@ -198,7 +197,6 @@ async function checkStatus() {
             data.message ||
             data.stage ||
             "Processing...";
-
 
         if (data.status === "completed") {
 
@@ -226,7 +224,6 @@ async function checkStatus() {
             return;
         }
 
-
         if (data.status === "error") {
 
             icon.textContent = "❌";
@@ -246,7 +243,6 @@ async function checkStatus() {
             return;
         }
 
-
         setTimeout(
             checkStatus,
             2000
@@ -265,7 +261,6 @@ async function checkStatus() {
         );
     }
 }
-
 
 checkStatus();
 

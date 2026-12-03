@@ -2,10 +2,8 @@ import base64
 import json
 import requests
 
-
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 MODEL_NAME = "qwen2.5vl:3b"
-
 
 def image_to_base64(image_path):
 
@@ -14,7 +12,6 @@ def image_to_base64(image_path):
         return base64.b64encode(
             file.read()
         ).decode("utf-8")
-
 
 def analyze_construction_image(
     image_path,

@@ -15,7 +15,6 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.units import inch
 
-
 def _safe_text(item):
     """
     Convert Qwen observation items into readable text.
@@ -43,7 +42,6 @@ def _safe_text(item):
         )
 
     return str(item)
-
 
 def _add_bullet_section(
     story,
@@ -88,7 +86,6 @@ def _add_bullet_section(
     story.append(
         Spacer(1, 10)
     )
-
 
 def generate_pdf_report(
     output_path,
@@ -140,10 +137,6 @@ def generate_pdf_report(
 
     story = []
 
-    # =====================================================
-    # TITLE
-    # =====================================================
-
     story.append(
         Paragraph(
             "Automated Construction Site",
@@ -170,10 +163,6 @@ def generate_pdf_report(
         Spacer(1, 20)
     )
 
-    # =====================================================
-    # SUMMARY
-    # =====================================================
-
     story.append(
         Paragraph(
             "Inspection Summary",
@@ -196,10 +185,6 @@ def generate_pdf_report(
     story.append(
         Spacer(1, 15)
     )
-
-    # =====================================================
-    # DETECTED OBJECTS
-    # =====================================================
 
     story.append(
         Paragraph(
@@ -273,10 +258,6 @@ def generate_pdf_report(
     story.append(
         Spacer(1, 20)
     )
-
-    # =====================================================
-    # INSPECTION EVENTS
-    # =====================================================
 
     story.append(
         Paragraph(
@@ -391,10 +372,6 @@ def generate_pdf_report(
         Spacer(1, 20)
     )
 
-    # =====================================================
-    # PPE
-    # =====================================================
-
     _add_bullet_section(
         story,
         "PPE Observations",
@@ -404,10 +381,6 @@ def generate_pdf_report(
         ),
         styles
     )
-
-    # =====================================================
-    # WORKERS
-    # =====================================================
 
     _add_bullet_section(
         story,
@@ -419,10 +392,6 @@ def generate_pdf_report(
         styles
     )
 
-    # =====================================================
-    # EQUIPMENT
-    # =====================================================
-
     _add_bullet_section(
         story,
         "Equipment Observations",
@@ -432,10 +401,6 @@ def generate_pdf_report(
         ),
         styles
     )
-
-    # =====================================================
-    # SITE
-    # =====================================================
 
     _add_bullet_section(
         story,
@@ -447,10 +412,6 @@ def generate_pdf_report(
         styles
     )
 
-    # =====================================================
-    # SAFETY
-    # =====================================================
-
     _add_bullet_section(
         story,
         "Potential Safety Observations",
@@ -460,10 +421,6 @@ def generate_pdf_report(
         ),
         styles
     )
-
-    # =====================================================
-    # RECOMMENDATIONS
-    # =====================================================
 
     _add_bullet_section(
         story,
@@ -475,10 +432,6 @@ def generate_pdf_report(
         styles
     )
 
-    # =====================================================
-    # VISUAL EVIDENCE
-    # =====================================================
-
     story.append(
         Paragraph(
             "Visual Inspection Evidence",
@@ -489,10 +442,6 @@ def generate_pdf_report(
     story.append(
         Spacer(1, 10)
     )
-
-    # -----------------------------------------------------
-    # IMAGE ANNOTATION
-    # -----------------------------------------------------
 
     if (
         annotated_image_path
@@ -533,10 +482,6 @@ def generate_pdf_report(
                 )
             )
 
-    # -----------------------------------------------------
-    # VIDEO KEY FRAME
-    # -----------------------------------------------------
-
     if (
         key_frame_path
         and Path(key_frame_path).exists()
@@ -576,10 +521,6 @@ def generate_pdf_report(
                 )
             )
 
-    # -----------------------------------------------------
-    # ANNOTATED VIDEO
-    # -----------------------------------------------------
-
     if (
         annotated_video_path
         and Path(annotated_video_path).exists()
@@ -616,10 +557,6 @@ def generate_pdf_report(
         story.append(
             Spacer(1, 15)
         )
-
-    # =====================================================
-    # FOOTER
-    # =====================================================
 
     story.append(
         Spacer(1, 20)

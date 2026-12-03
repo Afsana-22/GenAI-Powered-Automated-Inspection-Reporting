@@ -1,7 +1,6 @@
 from ultralytics import YOLO
 import torch
 
-
 def main():
 
     print("=" * 60)
@@ -23,39 +22,29 @@ def main():
     results = model.train(
         data="datasets/data.yaml",
 
-        # Training
         epochs=50,
 
-        # Image size
         imgsz=640,
 
-        # RTX 2050 4GB
         batch=2,
 
-        # GPU
         device=device,
 
-        # Windows
         workers=2,
 
-        # Project output
         project="outputs",
         name="construction_yolo",
 
-        # Save best model
         save=True,
 
-        # Validate after each epoch
         val=True,
 
-        # Cache disabled to save RAM
         cache=False
     )
 
     print("\nTraining completed.")
     print("Best model should be located at:")
     print("outputs/construction_yolo/weights/best.pt")
-
 
 if __name__ == "__main__":
     main()

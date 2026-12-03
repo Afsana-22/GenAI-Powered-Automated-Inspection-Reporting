@@ -10,10 +10,6 @@ class InspectionEventEngine:
 
         events = []
 
-        # -------------------------------------------------
-        # Count unique frames containing each class
-        # -------------------------------------------------
-
         class_frames = {}
 
         for detection in detections:
@@ -26,10 +22,6 @@ class InspectionEventEngine:
 
             class_frames[class_name].add(frame_number)
 
-        # -------------------------------------------------
-        # Helper
-        # -------------------------------------------------
-
         def frame_count(class_name):
 
             return len(
@@ -38,10 +30,6 @@ class InspectionEventEngine:
                     set()
                 )
             )
-
-        # -------------------------------------------------
-        # 1. Workers
-        # -------------------------------------------------
 
         person_count = counts.get("Person", 0)
 
@@ -53,10 +41,6 @@ class InspectionEventEngine:
                 "severity": "INFO",
                 "count": person_count
             })
-
-        # -------------------------------------------------
-        # 2. Hardhat
-        # -------------------------------------------------
 
         no_hardhat = counts.get(
             "NO-Hardhat",
@@ -72,10 +56,6 @@ class InspectionEventEngine:
                 "count": no_hardhat
             })
 
-        # -------------------------------------------------
-        # 3. Safety vest
-        # -------------------------------------------------
-
         no_vest = counts.get(
             "NO-Safety Vest",
             0
@@ -89,10 +69,6 @@ class InspectionEventEngine:
                 "severity": "HIGH",
                 "count": no_vest
             })
-
-        # -------------------------------------------------
-        # 4. Mask
-        # -------------------------------------------------
 
         no_mask = counts.get(
             "NO-Mask",
@@ -108,10 +84,6 @@ class InspectionEventEngine:
                 "count": no_mask
             })
 
-        # -------------------------------------------------
-        # 5. Machinery
-        # -------------------------------------------------
-
         machinery = counts.get(
             "machinery",
             0
@@ -125,10 +97,6 @@ class InspectionEventEngine:
                 "severity": "INFO",
                 "count": machinery
             })
-
-        # -------------------------------------------------
-        # 6. Vehicles
-        # -------------------------------------------------
 
         vehicles = counts.get(
             "vehicle",
@@ -144,10 +112,6 @@ class InspectionEventEngine:
                 "count": vehicles
             })
 
-        # -------------------------------------------------
-        # 7. Safety cones
-        # -------------------------------------------------
-
         cones = counts.get(
             "Safety Cone",
             0
@@ -161,10 +125,6 @@ class InspectionEventEngine:
                 "severity": "INFO",
                 "count": cones
             })
-
-        # -------------------------------------------------
-        # Final result
-        # -------------------------------------------------
 
         return {
             "generated_at":

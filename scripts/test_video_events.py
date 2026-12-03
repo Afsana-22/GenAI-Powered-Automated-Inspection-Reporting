@@ -2,10 +2,8 @@ import json
 
 from scripts.event_engine import InspectionEventEngine
 
-
 INPUT_FILE = "results/video_detection_result.json"
 OUTPUT_FILE = "results/video_events.json"
-
 
 print("=" * 60)
 print("VIDEO INSPECTION EVENT GENERATION")

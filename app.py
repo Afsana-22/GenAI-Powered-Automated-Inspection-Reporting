@@ -1,5 +1,3 @@
-
-
 from flask import (
     Flask,
     render_template,
@@ -31,10 +29,6 @@ from scripts.video_inspection import process_video
 
 app = Flask(__name__)
 
-# ============================================================
-# FOLDERS
-# ============================================================
-
 BASE_DIR = Path(__file__).resolve().parent
 
 UPLOAD_FOLDER = BASE_DIR / "uploads"
@@ -54,10 +48,6 @@ RESULT_FOLDER.mkdir(parents=True, exist_ok=True)
 VIDEO_RESULT_FOLDER.mkdir(parents=True, exist_ok=True)
 REPORT_FOLDER.mkdir(parents=True, exist_ok=True)
 
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
 app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
 
 ALLOWED_IMAGE_EXTENSIONS = {
@@ -73,10 +63,6 @@ ALLOWED_VIDEO_EXTENSIONS = {
     "mov",
     "mkv"
 }
-
-# ============================================================
-# YOLO MODEL
-# ============================================================
 
 MODEL_PATH = (
     BASE_DIR
@@ -117,15 +103,7 @@ def get_webcam_model():
 
     return webcam_model
 
-# ============================================================
-# VIDEO JOB STORAGE
-# ============================================================
-
 video_jobs = {}
-
-# ============================================================
-# HELPER FUNCTIONS
-# ============================================================
 
 def allowed_file(filename, allowed_extensions):
 
@@ -177,10 +155,6 @@ def update_video_job(job_id, **kwargs):
 
     if job_id in video_jobs:
         video_jobs[job_id].update(kwargs)
-
-# ============================================================
-# VIDEO MEMORY CLEANUP
-# ============================================================
 
 def release_video_memory():
 
@@ -234,19 +208,10 @@ def release_video_memory():
 
         print(f"Video memory cleanup warning: {error}")
 
-# ============================================================
-# HOME / DASHBOARD
-# ============================================================
-
 @app.route("/")
 def index():
 
     return render_template("index.html")
-
-# ============================================================
-# IMAGE INSPECTION
-# UNCHANGED
-# ============================================================
 
 @app.route("/analyze", methods=["POST"])
 def analyze():
@@ -276,13 +241,9 @@ def analyze():
 
     try:
 
-        # STEP 1: YOLO DETECTION
-
         detector = ConstructionDetector()
 
         detection_result = detector.detect(str(image_path))
-
-        # STEP 2: INSPECTION EVENTS
 
         event_engine = InspectionEventEngine()
 
@@ -290,15 +251,11 @@ def analyze():
             detection_result
         )
 
-        # STEP 3: QWEN2.5-VL ANALYSIS
-
         vlm_result = analyze_construction_image(
             str(image_path),
             detection_result,
             event_result
         )
-
-        # SAVE JSON RESULTS
 
         save_json(
             detection_result,
@@ -315,16 +272,12 @@ def analyze():
             RESULT_FOLDER / "vlm_result.json"
         )
 
-        # ANNOTATED IMAGE
-
         annotated_image_path = detection_result.get(
             "annotated_image"
         )
 
         if annotated_image_path:
             annotated_image_path = Path(annotated_image_path)
-
-        # PDF REPORT
 
         report_filename = (
             "inspection_report_"
@@ -377,10 +330,6 @@ def analyze():
             f"<p>{error}</p>",
             500
         )
-
-# ============================================================
-# VIDEO INSPECTION
-# ============================================================
 
 @app.route("/video", methods=["GET", "POST"])
 def video_page():
@@ -442,10 +391,6 @@ def video_page():
         url_for("video_processing", job_id=job_id)
     )
 
-# ============================================================
-# VIDEO PROCESSING PAGE
-# ============================================================
-
 @app.route("/video/processing/<job_id>")
 def video_processing(job_id):
 
@@ -457,18 +402,9 @@ def video_processing(job_id):
         job_id=job_id
     )
 
-# ============================================================
-# VIDEO BACKGROUND PROCESSING
-# UPDATED VIDEO WORKFLOW
-# ============================================================
-
 def run_video_job(job_id, video_path):
 
     try:
-
-        # ----------------------------------------------------
-        # STEP 1: YOLO VIDEO DETECTION
-        # ----------------------------------------------------
 
         update_video_job(
             job_id,
@@ -493,12 +429,6 @@ def run_video_job(job_id, video_path):
             message="YOLO detection completed.",
             progress=45
         )
-
-        # ----------------------------------------------------
-        # STEP 2: VIDEO-SPECIFIC INSPECTION EVENTS
-        # Use unique tracked counts where available.
-        # Keep the original detection result unchanged.
-        # ----------------------------------------------------
 
         update_video_job(
             job_id,
@@ -533,10 +463,6 @@ def run_video_job(job_id, video_path):
             progress=60
         )
 
-        # ----------------------------------------------------
-        # STEP 3: RELEASE VIDEO PROCESSING MEMORY
-        # ----------------------------------------------------
-
         update_video_job(
             job_id,
             stage="Releasing video processing memory...",
@@ -545,10 +471,6 @@ def run_video_job(job_id, video_path):
         )
 
         release_video_memory()
-
-        # ----------------------------------------------------
-        # STEP 4: EXTRACT REPRESENTATIVE FRAME
-        # ----------------------------------------------------
 
         update_video_job(
             job_id,
@@ -598,11 +520,6 @@ def run_video_job(job_id, video_path):
             raise RuntimeError(
                 "Could not save representative frame."
             )
-
-        # ----------------------------------------------------
-        # STEP 5: QWEN2.5-VL ANALYSIS
-        # If Qwen fails, continue with YOLO and events.
-        # ----------------------------------------------------
 
         update_video_job(
             job_id,
@@ -693,10 +610,6 @@ def run_video_job(job_id, video_path):
             progress=85
         )
 
-        # ----------------------------------------------------
-        # STEP 6: GENERATE PDF REPORT
-        # ----------------------------------------------------
-
         update_video_job(
             job_id,
             stage="Generating inspection report...",
@@ -718,9 +631,6 @@ def run_video_job(job_id, video_path):
             VIDEO_RESULT_FOLDER / "annotated_video.mp4"
         )
 
-        # Pass a separate result dictionary to the report generator.
-        # This allows the video PDF to use tracked counts when
-        # available without modifying the original video results.
         video_report_data = dict(detection_result)
 
         video_report_data["counts"] = detection_result.get(
@@ -745,10 +655,6 @@ def run_video_job(job_id, video_path):
             raise RuntimeError(
                 "The PDF report was not created."
             )
-
-        # ----------------------------------------------------
-        # STEP 7: COMPLETE VIDEO INSPECTION
-        # ----------------------------------------------------
 
         update_video_job(
             job_id,
@@ -803,10 +709,6 @@ def run_video_job(job_id, video_path):
             error=str(error)
         )
 
-# ============================================================
-# VIDEO STATUS
-# ============================================================
-
 @app.route("/video/status/<job_id>")
 def video_status(job_id):
 
@@ -817,10 +719,6 @@ def video_status(job_id):
         }), 404
 
     return jsonify(video_jobs[job_id])
-
-# ============================================================
-# VIDEO RESULT
-# ============================================================
 
 @app.route("/video/result/<job_id>")
 def video_result(job_id):
@@ -862,10 +760,6 @@ def video_result(job_id):
         )
     )
 
-# ============================================================
-# VIDEO OUTPUT
-# ============================================================
-
 @app.route("/video/output/<filename>")
 def video_output(filename):
 
@@ -874,10 +768,6 @@ def video_output(filename):
         filename
     )
 
-# ============================================================
-# VIDEO KEY FRAME
-# ============================================================
-
 @app.route("/video/key-frame")
 def video_key_frame():
 
@@ -885,10 +775,6 @@ def video_key_frame():
         RESULT_FOLDER,
         "video_key_frame.jpg"
     )
-
-# ============================================================
-# VIDEO REPORT
-# ============================================================
 
 @app.route("/video/report")
 def video_report():
@@ -921,10 +807,6 @@ def video_report():
 
     return "Video report not found.", 404
 
-# ============================================================
-# IMAGE REPORT
-# ============================================================
-
 @app.route("/report/<filename>")
 def image_report(filename):
 
@@ -939,10 +821,6 @@ def image_report(filename):
         as_attachment=True
     )
 
-# ============================================================
-# IMAGE ANNOTATED OUTPUT
-# ============================================================
-
 @app.route("/results/<path:filename>")
 def results_file(filename):
 
@@ -950,10 +828,6 @@ def results_file(filename):
         RESULT_FOLDER,
         filename
     )
-
-# ============================================================
-# HISTORY
-# ============================================================
 
 @app.route("/history")
 def history():
@@ -980,18 +854,10 @@ def history():
         reports=reports
     )
 
-# ============================================================
-# LIVE WEBCAM PAGE
-# ============================================================
-
 @app.route("/webcam")
 def webcam_page():
 
     return render_template("webcam.html")
-
-# ============================================================
-# LIVE WEBCAM DETECTION
-# ============================================================
 
 @app.route("/webcam/detect", methods=["POST"])
 def webcam_detect():
@@ -1030,8 +896,6 @@ def webcam_detect():
                 "message": "Could not decode webcam frame."
             }), 400
 
-        # YOLO DETECTION
-
         with webcam_model_lock:
 
             model = get_webcam_model()
@@ -1045,8 +909,6 @@ def webcam_detect():
         result = results[0]
 
         annotated_frame = result.plot()
-
-        # COUNTS
 
         counts = {}
         detections = []
@@ -1075,8 +937,6 @@ def webcam_detect():
                     "confidence": round(confidence, 4),
                     "bbox": bbox
                 })
-
-        # ENCODE ANNOTATED FRAME
 
         success, buffer = cv2.imencode(
             ".jpg",
@@ -1118,10 +978,6 @@ def webcam_detect():
             "message": str(error)
         }), 500
 
-# ============================================================
-# HEALTH CHECK
-# ============================================================
-
 @app.route("/health")
 def health():
 
@@ -1138,10 +994,6 @@ def health():
             "webcam": True
         }
     })
-
-# ============================================================
-# START APPLICATION
-# ============================================================
 
 if __name__ == "__main__":
 

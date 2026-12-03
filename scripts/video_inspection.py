@@ -1,4 +1,3 @@
-
 import cv2
 import json
 import subprocess
@@ -7,11 +6,6 @@ import time
 from pathlib import Path
 from collections import Counter, defaultdict
 from ultralytics import YOLO
-
-
-# ============================================================
-# CONFIGURATION
-# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -44,11 +38,6 @@ FFMPEG_PATH = (
     r"\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe"
 )
 
-
-# ============================================================
-# MEMORY CLEANUP
-# ============================================================
-
 def release_yolo_memory(model=None):
     """Release YOLO/PyTorch resources after video processing."""
 
@@ -56,8 +45,6 @@ def release_yolo_memory(model=None):
     print("RELEASING YOLO MEMORY")
     print("=" * 60)
 
-    # Delete this function's local reference.
-    # The caller should also clear its own reference when possible.
     try:
         if model is not None:
             del model
@@ -95,11 +82,6 @@ def release_yolo_memory(model=None):
     print("YOLO memory cleanup completed.")
     print("=" * 60)
 
-
-# ============================================================
-# VIDEO PROCESSING
-# ============================================================
-
 def _compute_confirmed_unique_counts(
     track_hit_counts,
     peak_counts,
@@ -136,7 +118,6 @@ def _compute_confirmed_unique_counts(
 
     return confirmed_counts, min_track_hits
 
-
 def process_video(
     video_path,
     output_video_path=DEFAULT_OUTPUT_VIDEO,
@@ -163,10 +144,6 @@ def process_video(
     video_path = Path(video_path)
     output_video_path = Path(output_video_path)
     output_json_path = Path(output_json_path)
-
-    # --------------------------------------------------------
-    # Validate input files
-    # --------------------------------------------------------
 
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
@@ -210,17 +187,9 @@ def process_video(
         exist_ok=True
     )
 
-    # --------------------------------------------------------
-    # Load YOLO
-    # --------------------------------------------------------
-
     print("\nLoading YOLO model...")
     model = YOLO(str(MODEL_PATH))
     print("YOLO model loaded successfully.")
-
-    # --------------------------------------------------------
-    # Open video
-    # --------------------------------------------------------
 
     cap = cv2.VideoCapture(str(video_path))
 
@@ -245,10 +214,6 @@ def process_video(
     print(f"  Resolution   : {width} x {height}")
     print(f"  Total frames : {total_frames}")
     print(f"  Duration     : {duration:.2f} seconds")
-
-    # --------------------------------------------------------
-    # Prepare temporary video
-    # --------------------------------------------------------
 
     temp_video_path = output_video_path.with_name(
         output_video_path.stem + "_temp.mp4"
@@ -275,32 +240,19 @@ def process_video(
             "Could not create temporary output video."
         )
 
-    # --------------------------------------------------------
-    # Detection and tracking statistics
-    # --------------------------------------------------------
-
     detections = []
 
-    # Total detections across all analyzed frames.
     class_counts = Counter()
 
-    # Number of analyzed frames containing each class.
     class_frames = Counter()
 
-    # Maximum simultaneous detections of a class in one frame.
     peak_counts = Counter()
 
-    # Tracker IDs seen for each class.
-    # Tracker IDs and per-track frame counts seen for each class.
     unique_track_ids = defaultdict(set)
     track_hit_counts = defaultdict(Counter)
 
     analyzed_frames = 0
     frame_number = 0
-
-    # --------------------------------------------------------
-    # Process video frames
-    # --------------------------------------------------------
 
     print("\nStarting video processing...")
 
@@ -311,13 +263,10 @@ def process_video(
             if not success:
                 break
 
-            # Run inference on selected frames only.
             if frame_number % frame_interval == 0:
                 analyzed_frames += 1
 
                 try:
-                    # ByteTrack attempts to maintain object IDs
-                    # across successive analyzed frames.
                     results = model.track(
                         source=frame,
                         conf=confidence,
@@ -344,7 +293,6 @@ def process_video(
                                 box.xyxy[0].tolist()
                             )
 
-                            # A detection may not receive a tracker ID.
                             track_id = None
 
                             if box.id is not None:
@@ -374,17 +322,13 @@ def process_video(
 
                             detections.append(detection)
 
-                            # Raw frame-level detection total.
                             class_counts[class_name] += 1
 
-                            # Number of objects in this frame.
                             current_frame_counts[class_name] += 1
 
-                    # Count frames containing each class.
                     for class_name in current_frame_counts:
                         class_frames[class_name] += 1
 
-                    # Update peak simultaneous counts.
                     for class_name, count in (
                         current_frame_counts.items()
                     ):
@@ -403,11 +347,9 @@ def process_video(
                         f"frame {frame_number}: {error}"
                     )
 
-                    # Keep the original frame if inference fails.
                     writer.write(frame)
 
             else:
-                # Preserve every frame in the output video.
                 writer.write(frame)
 
             frame_number += 1
@@ -427,20 +369,12 @@ def process_video(
 
     print("\n\nOpenCV processing completed.")
 
-    # --------------------------------------------------------
-    # Release YOLO resources before FFmpeg and Qwen
-    # --------------------------------------------------------
-
     release_yolo_memory(model)
     model = None
     gc.collect()
 
     if not temp_video_path.exists():
         raise RuntimeError("Temporary video was not created.")
-
-    # --------------------------------------------------------
-    # Convert video to browser-compatible H.264
-    # --------------------------------------------------------
 
     print("\nConverting video to browser-compatible H.264...")
 
@@ -482,10 +416,6 @@ def process_video(
 
     print("H.264 conversion completed successfully.")
 
-    # --------------------------------------------------------
-    # Prepare result JSON
-    # --------------------------------------------------------
-
     confirmed_unique_counts, min_track_hits = (
         _compute_confirmed_unique_counts(
             track_hit_counts,
@@ -521,31 +451,22 @@ def process_video(
 
         "detections": detections,
 
-        # Total detections across sampled frames.
         "counts": dict(class_counts),
 
-        # Number of distinct tracker IDs seen for each class.
-        # These are estimates, not guaranteed real-world identities.
         "unique_counts": {
             class_name: len(track_ids)
             for class_name, track_ids
             in unique_track_ids.items()
         },
 
-        # Analyzed frames containing each class.
         "class_frames": dict(class_frames),
 
-        # Maximum number of same-class objects in one frame.
         "peak_counts": dict(peak_counts),
 
         "total_detection_events": len(detections),
 
         "output_video": str(output_video_path)
     }
-
-    # --------------------------------------------------------
-    # Save JSON
-    # --------------------------------------------------------
 
     detection_result["unique_counts"] = confirmed_unique_counts
     detection_result["raw_unique_counts"] = raw_unique_counts
@@ -560,10 +481,6 @@ def process_video(
             json_file,
             indent=4
         )
-
-    # --------------------------------------------------------
-    # Final statistics
-    # --------------------------------------------------------
 
     print("\n" + "=" * 60)
     print("VIDEO PROCESSING COMPLETED")
@@ -590,11 +507,6 @@ def process_video(
     print("=" * 60)
 
     return detection_result
-
-
-# ============================================================
-# DIRECT EXECUTION
-# ============================================================
 
 if __name__ == "__main__":
     print("video_inspection.py loaded successfully.")

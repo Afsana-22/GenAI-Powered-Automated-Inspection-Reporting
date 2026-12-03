@@ -3,7 +3,6 @@ from collections import Counter
 from pathlib import Path
 import cv2
 
-
 class ConstructionDetector:
 
     def __init__(
@@ -33,10 +32,6 @@ class ConstructionDetector:
 
         result = results[0]
 
-        # -----------------------------------------
-        # SAVE YOLO ANNOTATED IMAGE
-        # -----------------------------------------
-
         annotated_image = result.plot()
 
         output_path = Path(
@@ -52,10 +47,6 @@ class ConstructionDetector:
             str(output_path),
             annotated_image
         )
-
-        # -----------------------------------------
-        # DETECTIONS
-        # -----------------------------------------
 
         detections = []
 
@@ -83,18 +74,10 @@ class ConstructionDetector:
                     ]
                 })
 
-        # -----------------------------------------
-        # COUNTS
-        # -----------------------------------------
-
         counts = Counter(
             detection["class_name"]
             for detection in detections
         )
-
-        # -----------------------------------------
-        # FINAL RESULT
-        # -----------------------------------------
 
         return {
             "image": str(image_path),

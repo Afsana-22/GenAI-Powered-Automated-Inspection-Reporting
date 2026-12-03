@@ -1,9 +1,7 @@
 import cv2
 from ultralytics import YOLO
 
-
 MODEL_PATH = "models/best.pt"
-
 
 print("Loading YOLO model...")
 
@@ -13,16 +11,13 @@ print("YOLO model loaded.")
 print("Opening webcam...")
 print("Press Q to quit.")
 
-
 camera = cv2.VideoCapture(0)
 
 if not camera.isOpened():
     print("ERROR: Could not open webcam.")
     exit()
 
-
 frame_count = 0
-
 
 while True:
 
@@ -34,7 +29,6 @@ while True:
 
     frame_count += 1
 
-    # Run YOLO every 3rd frame
     if frame_count % 3 == 0:
 
         results = model.predict(
@@ -56,7 +50,6 @@ while True:
 
     if key == ord("q"):
         break
-
 
 camera.release()
 cv2.destroyAllWindows()
