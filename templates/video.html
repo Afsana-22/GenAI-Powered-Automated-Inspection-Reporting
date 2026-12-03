@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video Inspection | Construction AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 72px;
+            background: #111827;
+            border-bottom: 1px solid #263244;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 45px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .hero .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 17px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 18px;
+            padding: 40px;
+            max-width: 750px;
+            margin: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .upload-area {
+            border: 2px dashed #334155;
+            border-radius: 16px;
+            padding: 45px 30px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #38bdf8;
+            background: #0f1b2e;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            cursor: pointer;
+            color: #e2e8f0;
+        }
+
+        .file-label:hover {
+            background: #334155;
+        }
+
+        #file-name {
+            margin-top: 18px;
+            color: #38bdf8;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #0284c7;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #0369a1;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .info-card {
+            background: #0f172a;
+            border: 1px solid #263244;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .info-card .number {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .info-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .formats {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        Construction <span>AI</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('video_page') }}">Video Inspection</a>
+        <a href="{{ url_for('history') }}">Reports</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="icon">🎥</div>
+
+        <h1>
+            <span>Video</span> Inspection
+        </h1>
+
+        <p>
+            Upload a construction-site video and let the AI
+            analyze workers, PPE compliance, machinery,
+            vehicles and potential safety observations.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <form
+            action="{{ url_for('video_page') }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="upload-area">
+
+                <div class="upload-icon">📹</div>
+
+                <h2>
+                    Upload Construction Video
+                </h2>
+
+                <p>
+                    Select a video file from your computer
+                </p>
+
+                <label
+                    for="video"
+                    class="file-label"
+                >
+                    Choose Video
+                </label>
+
+                <input
+                    type="file"
+                    id="video"
+                    name="video"
+                    accept=".mp4,.avi,.mov,.mkv"
+                    required
+                >
+
+                <div id="file-name">
+                    No video selected
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Start AI Video Inspection
+            </button>
+
+        </form>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <div class="number">🎯</div>
+                <h3>YOLO Detection</h3>
+                <p>
+                    Detects workers, PPE,
+                    machinery and vehicles.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="number">🧠</div>
+                <h3>Qwen2.5-VL</h3>
+                <p>
+                    Generates visual safety
+                    observations and recommendations.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="number">📄</div>
+                <h3>AI Report</h3>
+                <p>
+                    Generates a structured
+                    inspection PDF report.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="formats">
+            Supported formats: MP4 · AVI · MOV · MKV
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const videoInput = document.getElementById("video");
+    const fileName = document.getElementById("file-name");
+
+    videoInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+            fileName.textContent =
+                "Selected: " + this.files[0].name;
+        } else {
+            fileName.textContent =
+                "No video selected";
+        }
+
+    });
+</script>
+
+</body>
+</html>

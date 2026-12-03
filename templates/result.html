@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Inspection Results | Construction AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #111827;
+            border-bottom: 1px solid #273449;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            color: #f9fafb;
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #9ca3af;
+            font-size: 15px;
+        }
+
+        .section {
+            background: #111827;
+            border: 1px solid #273449;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #f9fafb;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .annotated-image {
+            display: block;
+            width: 100%;
+            max-width: 850px;
+            max-height: 600px;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 10px;
+            background: #0b1120;
+            border: 1px solid #374151;
+        }
+
+        .image-link {
+            display: block;
+            text-align: center;
+        }
+
+        .image-note {
+            text-align: center;
+            margin-top: 12px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        .object-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .object-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 10px;
+            padding: 20px 12px;
+            text-align: center;
+        }
+
+        .object-count {
+            display: block;
+            font-size: 32px;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 5px;
+        }
+
+        .object-name {
+            color: #e5e7eb;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .summary {
+            background: #172554;
+            border: 1px solid #1d4ed8;
+            border-left: 5px solid #3b82f6;
+            padding: 22px;
+            border-radius: 10px;
+            color: #e5e7eb;
+            font-size: 16px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .button-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .button-secondary {
+            background: #374151;
+            color: white;
+        }
+
+        .button-secondary:hover {
+            background: #4b5563;
+        }
+
+        footer {
+            border-top: 1px solid #273449;
+            padding: 22px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 94%;
+                margin-top: 24px;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            .section h2 {
+                font-size: 19px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="brand">🏗️ Construction AI</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('video_page') }}">Video Inspection</a>
+            <a href="{{ url_for('history') }}">Inspection Reports</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <header class="page-header">
+            <h1>Image Inspection Results</h1>
+            <p>AI-powered construction-site safety analysis</p>
+        </header>
+
+        <!-- 1. YOLO ANNOTATED IMAGE -->
+        <section class="section">
+            <h2>🔍 YOLO Detection Result</h2>
+
+            {% if annotated_image_exists %}
+                <a
+                    class="image-link"
+                    href="{{ url_for('results_file', filename='annotated_inspection_image.jpg') }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        class="annotated-image"
+                        src="{{ url_for('results_file', filename='annotated_inspection_image.jpg') }}"
+                        alt="YOLO annotated construction inspection image"
+                    >
+                </a>
+
+                <p class="image-note">
+                    Detected objects are highlighted in the processed image.
+                </p>
+            {% else %}
+                <p class="empty-state">
+                    Annotated inspection image is not available.
+                </p>
+            {% endif %}
+        </section>
+
+        <!-- 2. DETECTED OBJECTS -->
+        <section class="section">
+            <h2>🎯 Detected Objects</h2>
+
+            {% set counts = detection.get('counts', {}) if detection else {} %}
+
+            {% if counts %}
+                <div class="object-grid">
+                    {% for object_name, count in counts.items() %}
+                        <div class="object-card">
+                            <span class="object-count">{{ count }}</span>
+                            <span class="object-name">
+                                {{ object_name.replace('_', ' ') }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-state">
+                    No objects were detected in this image.
+                </p>
+            {% endif %}
+        </section>
+
+        <!-- 3. SINGLE INSPECTION SUMMARY -->
+        <section class="section">
+            <h2>🧠 Inspection Summary</h2>
+
+            <div class="summary">
+                {% if vlm and vlm.get('summary') %}
+                    {{ vlm.get('summary') | trim }}
+                {% else %}
+                    <span class="empty-state">
+                        No inspection summary is available.
+                    </span>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- 4. ACTION BUTTONS -->
+        <div class="actions">
+            {% if report_available and report_name %}
+                <a
+                    class="button button-primary"
+                    href="{{ url_for('image_report', filename=report_name) }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    📄 Download PDF Report
+                </a>
+            {% endif %}
+
+            <a
+                class="button button-secondary"
+                href="{{ url_for('video_page') }}"
+            >
+                🎥 Video Inspection
+            </a>
+
+            <a
+                class="button button-secondary"
+                href="{{ url_for('history') }}"
+            >
+                📋 Inspection Reports
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        GenAI-Powered Automated Construction Inspection System
+    </footer>
+
+</body>
+</html>

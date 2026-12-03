@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Inspection Report | Construction AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            min-height: 72px;
+            background: #111827;
+            border-bottom: 1px solid #263244;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 45px;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .button:hover {
+            background: #0369a1;
+            transform: translateY(-1px);
+        }
+
+        .button.secondary {
+            background: #1e293b;
+            border: 1px solid #475569;
+        }
+
+        .button.secondary:hover {
+            background: #334155;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        /* ANNOTATED VIDEO */
+
+        .video-wrapper {
+            background: #020617;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #263244;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            max-height: 650px;
+            background: black;
+        }
+
+        .video-note {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* VIDEO INFORMATION */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .info {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #263244;
+            min-width: 0;
+        }
+
+        .info-label {
+            color: #94a3b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 20px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* DETECTED OBJECTS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .stat {
+            background: #0f172a;
+            border: 1px solid #263244;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .stat:hover {
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        .stat .count {
+            font-size: 30px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 7px;
+        }
+
+        .stat .name {
+            color: #f1f5f9;
+            font-size: 15px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .stat .detail {
+            margin-top: 8px;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .detection-note {
+            margin-top: 18px;
+            padding: 14px 16px;
+            background: #0f172a;
+            border-left: 3px solid #38bdf8;
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* INSPECTION EVENTS */
+
+        .event {
+            background: #0f172a;
+            border: 1px solid #263244;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .event:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .event-name {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .severity {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .severity.HIGH {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .severity.MEDIUM {
+            background: #78350f;
+            color: #fed7aa;
+        }
+
+        .severity.INFO {
+            background: #164e63;
+            color: #bae6fd;
+        }
+
+        .event-description {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .event-count {
+            display: inline-block;
+            margin-top: 10px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* QWEN SUMMARY */
+
+        .summary {
+            background: #0f172a;
+            border-left: 4px solid #38bdf8;
+            padding: 22px;
+            border-radius: 8px;
+            color: #dbeafe;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* OBSERVATION LISTS */
+
+        .list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .list-item {
+            background: #0f172a;
+            border: 1px solid #263244;
+            padding: 15px 18px;
+            border-radius: 9px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .list-item::before {
+            content: "•";
+            color: #38bdf8;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .empty {
+            color: #94a3b8;
+            padding: 15px 0;
+            line-height: 1.6;
+        }
+
+        /* PDF REPORT */
+
+        .report-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #0f172a;
+            border: 1px solid #263244;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .report-box h3 {
+            margin-bottom: 7px;
+        }
+
+        .report-box p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+            .navbar {
+                padding: 18px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .actions {
+                width: 100%;
+            }
+
+            .actions .button {
+                flex: 1;
+            }
+
+            .report-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .event-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            Construction <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('video_page') }}">New Inspection</a>
+            <a href="{{ url_for('history') }}">Reports</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+            <div>
+                <h1>Video Inspection Results</h1>
+                <p>AI-powered construction-site safety analysis</p>
+            </div>
+
+            <div class="actions">
+                {% if report_exists %}
+                    <a class="button"
+                       href="{{ url_for('video_report', job_id=job_id) }}">
+                        📄 Download PDF
+                    </a>
+                {% endif %}
+
+                <a class="button secondary"
+                   href="{{ url_for('video_page') }}">
+                    + New Inspection
+                </a>
+            </div>
+        </div>
+
+        <!-- ANNOTATED VIDEO
+             Representative frame intentionally removed. -->
+
+        {% if annotated_video_exists %}
+        <div class="section">
+            <h2>🎥 Annotated Inspection Video</h2>
+
+            <div class="video-wrapper">
+                <video controls preload="metadata" playsinline>
+                    <source
+                        src="{{ url_for('video_output', filename='annotated_video.mp4') }}"
+                        type="video/mp4">
+                    Your browser does not support video playback.
+                </video>
+            </div>
+
+            <div class="video-note">
+                YOLO detections are displayed directly on the processed video.
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- VIDEO INFORMATION -->
+
+        {% set video = detection.get('video', {}) or {} %}
+        {% set processing = detection.get('processing', {}) or {} %}
+
+        <div class="section">
+            <h2>📊 Video Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info">
+                    <div class="info-label">Duration</div>
+                    <div class="info-value">
+                        {{ video.get('duration_seconds', 0) }} sec
+                    </div>
+                </div>
+
+                <div class="info">
+                    <div class="info-label">FPS</div>
+                    <div class="info-value">
+                        {{ "%.1f"|format(video.get('fps', 0)|float) }}
+                    </div>
+                </div>
+
+                <div class="info">
+                    <div class="info-label">Resolution</div>
+                    <div class="info-value">
+                        {{ video.get('width', 0) }} × {{ video.get('height', 0) }}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- OBJECT DETECTIONS -->
+
+        <div class="section">
+            <h2>🎯 Detected Objects</h2>
+
+            {% if detection.get('counts') %}
+
+            <div class="grid">
+                {% for name, count in detection.get('counts', {}).items() %}
+                <div class="stat">
+                    <div class="count">{{ count }}</div>
+                    <div class="name">{{ name }}</div>
+
+                </div>
+                {% endfor %}
+            </div>
+
+
+            {% else %}
+                <div class="empty">No objects were detected.</div>
+            {% endif %}
+        </div>
+
+        <!-- INSPECTION EVENTS -->
+
+        <div class="section">
+            <h2>⚠️ Inspection Events</h2>
+
+            {% set event_list = events.get('events', []) if events else [] %}
+
+            {% if event_list %}
+                {% for event in event_list %}
+                <div class="event">
+                    <div class="event-header">
+                        <div class="event-name">
+                            {{ event.get('event', 'Inspection Event') }}
+                        </div>
+
+                        {% set severity = event.get('severity', 'INFO')|upper %}
+                        <div class="severity {{ severity }}">
+                            {{ severity }}
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        {{ event.get('description', '') }}
+                    </div>
+
+                    {% if event.get('count') is not none %}
+                    <div class="event-count">
+                        Count: {{ event.get('count') }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty">No inspection events were detected.</div>
+            {% endif %}
+        </div>
+
+        <!-- QWEN SUMMARY -->
+
+        {% set vlm_data = vlm if vlm is defined and vlm else {} %}
+
+        <div class="section">
+            <h2>🧠 Qwen2.5-VL Inspection Summary</h2>
+
+            {% set summary = vlm_data.get('summary') %}
+
+            {% if summary %}
+                {% if summary is string %}
+                    <div class="summary">{{ summary }}</div>
+                {% elif summary is mapping %}
+                    <div class="summary">
+                        {{ summary.get('description', summary|tojson) }}
+                    </div>
+                {% else %}
+                    <div class="summary">
+                        {{ summary|tojson(indent=2) }}
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="empty">
+                    No Qwen2.5-VL summary was returned for this inspection.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- PPE OBSERVATIONS -->
+
+        <div class="section">
+            <h2>🦺 PPE Observations</h2>
+
+            {% set items = vlm_data.get('ppe_observations', []) %}
+
+            {% if items %}
+            <div class="list">
+                {% for item in items %}
+                <div class="list-item">
+                    {% if item is string %}
+                        {{ item }}
+                    {% elif item is mapping %}
+                        {{ item.get('description', item|tojson) }}
+                    {% else %}
+                        {{ item|tojson }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <div class="empty">No PPE observations available.</div>
+            {% endif %}
+        </div>
+
+        <!-- WORKER OBSERVATIONS -->
+
+        <div class="section">
+            <h2>👷 Worker Observations</h2>
+
+            {% set items = vlm_data.get('worker_observations', []) %}
+
+            {% if items %}
+            <div class="list">
+                {% for item in items %}
+                <div class="list-item">
+                    {% if item is string %}
+                        {{ item }}
+                    {% elif item is mapping %}
+                        {{ item.get('description', item|tojson) }}
+                    {% else %}
+                        {{ item|tojson }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <div class="empty">No worker observations available.</div>
+            {% endif %}
+        </div>
+
+        <!-- EQUIPMENT OBSERVATIONS -->
+
+        <div class="section">
+            <h2>🏗️ Equipment Observations</h2>
+
+            {% set items = vlm_data.get('equipment_observations', []) %}
+
+            {% if items %}
+            <div class="list">
+                {% for item in items %}
+                <div class="list-item">
+                    {% if item is string %}
+                        {{ item }}
+                    {% elif item is mapping %}
+                        {{ item.get('description', item|tojson) }}
+                    {% else %}
+                        {{ item|tojson }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <div class="empty">No equipment observations available.</div>
+            {% endif %}
+        </div>
+
+        <!-- SITE OBSERVATIONS -->
+
+        <div class="section">
+            <h2>🏢 Site Observations</h2>
+
+            {% set items = vlm_data.get('site_observations', []) %}
+
+            {% if items %}
+            <div class="list">
+                {% for item in items %}
+                <div class="list-item">
+                    {% if item is string %}
+                        {{ item }}
+                    {% elif item is mapping %}
+                        {{ item.get('description', item|tojson) }}
+                    {% else %}
+                        {{ item|tojson }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <div class="empty">No site observations available.</div>
+            {% endif %}
+        </div>
+
+        <!-- POTENTIAL SAFETY OBSERVATIONS -->
+
+        <div class="section">
+            <h2>🚨 Potential Safety Observations</h2>
+
+            {% set items = vlm_data.get('potential_safety_observations', []) %}
+
+            {% if items %}
+            <div class="list">
+                {% for item in items %}
+                <div class="list-item">
+                    {% if item is string %}
+                        {{ item }}
+                    {% elif item is mapping %}
+                        {{ item.get('description', item|tojson) }}
+                    {% else %}
+                        {{ item|tojson }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <div class="empty">
+                    No potential safety observations available.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- RECOMMENDATIONS -->
+
+        <div class="section">
+            <h2>✅ Recommendations</h2>
+
+            {% set items = vlm_data.get('recommendations', []) %}
+
+            {% if items %}
+            <div class="list">
+                {% for item in items %}
+                <div class="list-item">
+                    {% if item is string %}
+                        {{ item }}
+                    {% elif item is mapping %}
+                        {{ item.get('description', item|tojson) }}
+                    {% else %}
+                        {{ item|tojson }}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <div class="empty">No recommendations available.</div>
+            {% endif %}
+        </div>
+
+        <!-- PDF REPORT -->
+
+        {% if report_exists %}
+        <div class="section">
+            <div class="report-box">
+                <div>
+                    <h3>📄 Inspection Report Ready</h3>
+                    <p>
+                        Download the complete AI-generated construction
+                        inspection report.
+                    </p>
+                </div>
+
+                <a class="button"
+                   href="{{ url_for('video_report', job_id=job_id) }}">
+                    Download PDF
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        GenAI-Powered Automated Construction Inspection System
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+﻿venv/
+__pycache__/
+*.pyc
+datasets/
+uploads/
+results/
+runs/
+weights/
+models/
+test_videos/
+*.pt
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pdf

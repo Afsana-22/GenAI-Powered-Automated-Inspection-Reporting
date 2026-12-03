@@ -1,0 +1,1075 @@
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #f4f8fc;
+
+    color: #173b61;
+
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+header {
+    height: 82px;
+
+    background: white;
+
+    border-bottom: 1px solid #d9e4ef;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+}
+
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+
+.brand-icon {
+    width: 48px;
+
+    height: 48px;
+
+    background: #e8f3ff;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+
+.brand-text h1 {
+    font-size: 20px;
+
+    color: #075b9d;
+
+    margin-bottom: 4px;
+}
+
+
+.brand-text p {
+    font-size: 13px;
+
+    color: #7190ad;
+}
+
+
+nav {
+    display: flex;
+
+    gap: 30px;
+}
+
+
+nav a {
+    text-decoration: none;
+
+    color: #173b61;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+nav a:hover {
+    color: #0877c9;
+}
+
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+main {
+    width: 86%;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 32px 0 60px;
+}
+
+
+.section-label {
+    color: #0877c9;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+
+.title {
+    font-size: 31px;
+
+    margin-bottom: 10px;
+
+    color: #173b61;
+}
+
+
+.subtitle {
+    color: #66829e;
+
+    font-size: 16px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ============================================================
+   DASHBOARD CARDS
+   ============================================================ */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+.card {
+    background: white;
+
+    border: 1px solid #dbe6f0;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    min-height: 430px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(24, 75, 120, 0.08);
+
+    transition: 0.2s;
+}
+
+
+.card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(24, 75, 120, 0.14);
+}
+
+
+.icon {
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 30px;
+
+    margin-bottom: 24px;
+}
+
+
+.image-icon {
+    background: #e7f3ff;
+}
+
+
+.video-icon {
+    background: #eee8ff;
+}
+
+
+.live-icon {
+    background: #fff0df;
+}
+
+
+.card h2 {
+    font-size: 22px;
+
+    margin-bottom: 18px;
+}
+
+
+.card p {
+    color: #66829e;
+
+    line-height: 1.7;
+
+    min-height: 105px;
+}
+
+
+/* ============================================================
+   UPLOAD
+   ============================================================ */
+
+.upload-box {
+    margin-top: 15px;
+
+    border: 2px dashed #b8d2eb;
+
+    border-radius: 15px;
+
+    padding: 22px;
+
+    text-align: center;
+
+    background: #fafdff;
+}
+
+
+.upload-box input {
+    width: 100%;
+
+    margin-top: 10px;
+}
+
+
+.upload-box label {
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 5px;
+}
+
+
+.formats {
+    font-size: 12px;
+
+    color: #849bb1;
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.button {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+.primary {
+    background: #126baa;
+
+    color: white;
+}
+
+
+.primary:hover {
+    background: #09598f;
+}
+
+
+.video-button {
+    background: #6d4bc4;
+
+    color: white;
+}
+
+
+.video-button:hover {
+    background: #5636a9;
+}
+
+
+.live-button {
+    background: #e8903a;
+
+    color: white;
+}
+
+
+.live-button:hover {
+    background: #cc7625;
+}
+
+
+.stop-button {
+    background: #d9534f;
+
+    color: white;
+}
+
+
+.stop-button:hover {
+    background: #b63d39;
+}
+
+
+/* ============================================================
+   FEATURES
+   ============================================================ */
+
+.features {
+    margin-top: 15px;
+
+    list-style: none;
+}
+
+
+.features li {
+    margin: 12px 0;
+
+    color: #66829e;
+}
+
+
+.features li::before {
+    content: "✓";
+
+    color: #0a9d62;
+
+    font-weight: bold;
+
+    margin-right: 10px;
+}
+
+
+/* ============================================================
+   STATUS
+   ============================================================ */
+
+.status {
+    margin-top: 18px;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    background: #f4f9fd;
+
+    border: 1px solid #d8e6f1;
+
+    color: #56738f;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+/* ============================================================
+   PIPELINE
+   ============================================================ */
+
+.pipeline {
+    margin-top: 65px;
+
+    text-align: center;
+
+    color: #0877c9;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+
+/* ============================================================
+   WEBCAM PAGE
+   ============================================================ */
+
+.webcam-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(350px, 1fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+.webcam-card {
+    background: white;
+
+    border: 1px solid #dbe6f0;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(24, 75, 120, 0.08);
+}
+
+
+.webcam-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+
+.webcam-header h2 {
+    font-size: 21px;
+
+    color: #173b61;
+
+    margin-bottom: 6px;
+}
+
+
+.webcam-header p {
+    color: #66829e;
+
+    font-size: 14px;
+}
+
+
+.camera-status {
+    padding: 9px 14px;
+
+    border-radius: 20px;
+
+    background: #f4f8fc;
+
+    border: 1px solid #d8e6f1;
+
+    color: #66829e;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+
+.camera-status.active {
+    background: #e8f8f1;
+
+    border-color: #b7e4d0;
+
+    color: #087a4f;
+}
+
+
+/* ============================================================
+   CAMERA
+   ============================================================ */
+
+.camera-container {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 430px;
+
+    background: #edf3f8;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #d7e3ed;
+}
+
+
+.camera-container video,
+.camera-container img {
+    width: 100%;
+
+    height: 430px;
+
+    object-fit: contain;
+
+    background: #edf3f8;
+}
+
+
+.camera-container video {
+    display: none;
+}
+
+
+.camera-container img {
+    display: none;
+}
+
+
+.camera-placeholder {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+
+.placeholder-icon {
+    width: 75px;
+
+    height: 75px;
+
+    border-radius: 20px;
+
+    background: #e8f3ff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 36px;
+
+    margin-bottom: 18px;
+}
+
+
+.camera-placeholder h3 {
+    color: #173b61;
+
+    margin-bottom: 8px;
+}
+
+
+.camera-placeholder p {
+    color: #66829e;
+
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   CAMERA BUTTONS
+   ============================================================ */
+
+.camera-buttons {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+.camera-buttons .button {
+    margin-top: 18px;
+}
+
+
+/* ============================================================
+   WEBCAM ERROR
+   ============================================================ */
+
+.webcam-error {
+    margin-top: 12px;
+
+    color: #c0392b;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    min-height: 18px;
+}
+
+
+/* ============================================================
+   LIVE INDICATOR
+   ============================================================ */
+
+.live-indicator {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    background: #fff4f3;
+
+    border: 1px solid #f0cfcc;
+
+    color: #b33b35;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+
+    margin-bottom: 18px;
+}
+
+
+.live-dot {
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #d9534f;
+}
+
+
+/* ============================================================
+   DETECTION STATUS
+   ============================================================ */
+
+.detection-status {
+    padding: 13px;
+
+    border-radius: 10px;
+
+    background: #f4f9fd;
+
+    border: 1px solid #d8e6f1;
+
+    color: #56738f;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    margin-bottom: 18px;
+}
+
+
+/* ============================================================
+   DETECTION COUNTS
+   ============================================================ */
+
+.counts-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+
+.count-box {
+    background: #fafdff;
+
+    border: 1px solid #dbe6f0;
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.count-box span {
+    color: #66829e;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+.count-box strong {
+    color: #075b9d;
+
+    font-size: 20px;
+}
+
+
+/* ============================================================
+   WEBCAM NOTE
+   ============================================================ */
+
+.webcam-note {
+    margin-top: 20px;
+
+    padding: 17px;
+
+    background: #f4f9fd;
+
+    border: 1px solid #d8e6f1;
+
+    border-radius: 12px;
+}
+
+
+.webcam-note strong {
+    display: block;
+
+    color: #173b61;
+
+    margin-bottom: 8px;
+}
+
+
+.webcam-note p {
+    color: #66829e;
+
+    line-height: 1.6;
+
+    font-size: 13px;
+}
+
+
+.webcam-pipeline {
+    margin-top: 35px;
+}
+
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+
+.history-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+.history-card {
+    background: white;
+
+    border: 1px solid #dbe6f0;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(24, 75, 120, 0.08);
+
+    transition: 0.2s;
+}
+
+
+.history-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(24, 75, 120, 0.14);
+}
+
+
+.history-icon {
+    width: 55px;
+
+    height: 55px;
+
+    background: #e7f3ff;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    margin-bottom: 18px;
+}
+
+
+.history-card h2 {
+    font-size: 19px;
+
+    margin-bottom: 10px;
+}
+
+
+.history-card p {
+    color: #66829e;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+
+    min-height: 40px;
+}
+
+
+.history-card small {
+    display: block;
+
+    color: #849bb1;
+
+    margin-top: 8px;
+
+    font-size: 12px;
+}
+
+
+.history-button {
+    margin-top: 18px;
+}
+
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.empty-state {
+    background: white;
+
+    border: 1px solid #dbe6f0;
+
+    border-radius: 20px;
+
+    padding: 60px 30px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 30px
+        rgba(24, 75, 120, 0.08);
+
+    max-width: 650px;
+
+    margin: 40px auto;
+}
+
+
+.empty-icon {
+    font-size: 45px;
+
+    margin-bottom: 18px;
+}
+
+
+.empty-state h2 {
+    margin-bottom: 10px;
+
+    color: #173b61;
+}
+
+
+.empty-state p {
+    color: #66829e;
+
+    margin-bottom: 20px;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+footer {
+    width: 100%;
+
+    padding: 25px;
+
+    text-align: center;
+
+    color: #7190ad;
+
+    font-size: 13px;
+
+    border-top: 1px solid #d9e4ef;
+
+    background: white;
+}
+
+
+footer strong {
+    color: #075b9d;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media(max-width: 1100px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+
+    .webcam-layout {
+        grid-template-columns: 1fr;
+    }
+
+
+    .history-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media(max-width: 700px) {
+
+    header {
+        height: auto;
+
+        padding: 18px 5%;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+
+    nav {
+        gap: 20px;
+    }
+
+
+    main {
+        width: 92%;
+    }
+
+
+    .title {
+        font-size: 26px;
+    }
+
+
+    .camera-container {
+        min-height: 300px;
+    }
+
+
+    .camera-container video,
+    .camera-container img {
+        height: 300px;
+    }
+
+
+    .camera-buttons {
+        grid-template-columns: 1fr;
+    }
+
+
+    .history-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .webcam-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}

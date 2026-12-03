@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Live Monitoring - Construction Safety AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🏗️
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                Construction Safety AI
+            </h1>
+
+            <p>
+                GenAI-Powered Automated Inspection Reporting
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main>
+
+    <div class="section-label">
+        LIVE MONITORING
+    </div>
+
+    <h1 class="title">
+        Real-Time Construction Safety Monitoring
+    </h1>
+
+    <p class="subtitle">
+        Use your webcam to detect construction-site objects
+        and PPE conditions in real time.
+    </p>
+
+
+
+    <!-- ================= WEBCAM CARD ================= -->
+
+    <div class="webcam-layout">
+
+
+        <div class="webcam-card">
+
+            <div class="webcam-header">
+
+                <div>
+
+                    <h2>
+                        Live Camera Feed
+                    </h2>
+
+                    <p>
+                        YOLO-powered real-time detection
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="connectionStatus"
+                    class="camera-status"
+                >
+
+                    Camera Off
+
+                </div>
+
+            </div>
+
+
+            <!-- Camera area -->
+
+            <div class="camera-container">
+
+                <video
+                    id="camera"
+                    autoplay
+                    playsinline
+                ></video>
+
+
+                <img
+                    id="annotatedFrame"
+                    alt="Live detection"
+                >
+
+
+                <div
+                    id="cameraPlaceholder"
+                    class="camera-placeholder"
+                >
+
+                    <div class="placeholder-icon">
+                        📹
+                    </div>
+
+                    <h3>
+                        Camera is not active
+                    </h3>
+
+                    <p>
+                        Click "Start Camera" to begin live monitoring.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="camera-buttons">
+
+                <button
+                    id="startButton"
+                    class="button live-button"
+                    type="button"
+                    onclick="startCamera()"
+                >
+
+                    📹 Start Camera
+
+                </button>
+
+
+                <button
+                    id="stopButton"
+                    class="button stop-button"
+                    type="button"
+                    onclick="stopCamera()"
+                    disabled
+                >
+
+                    ⏹ Stop Camera
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="errorMessage"
+                class="webcam-error"
+            ></div>
+
+        </div>
+
+
+
+        <!-- ================= DETECTION PANEL ================= -->
+
+        <div class="webcam-card detection-card">
+
+            <div class="webcam-header">
+
+                <div>
+
+                    <h2>
+                        Detection Results
+                    </h2>
+
+                    <p>
+                        Objects detected in the current frame
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="live-indicator">
+
+                <span class="live-dot"></span>
+
+                LIVE YOLO DETECTION
+
+            </div>
+
+
+            <div
+                id="detectionStatus"
+                class="detection-status"
+            >
+
+                Waiting for camera...
+
+            </div>
+
+
+            <div
+                id="countsContainer"
+                class="counts-grid"
+            >
+
+                <div class="count-box">
+
+                    <span>
+                        Workers
+                    </span>
+
+                    <strong id="countPerson">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        Hardhats
+                    </span>
+
+                    <strong id="countHardhat">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        Safety Vests
+                    </span>
+
+                    <strong id="countVest">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        No Hardhat
+                    </span>
+
+                    <strong id="countNoHardhat">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        No Vest
+                    </span>
+
+                    <strong id="countNoVest">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        Masks
+                    </span>
+
+                    <strong id="countMask">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        No Mask
+                    </span>
+
+                    <strong id="countNoMask">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        Machinery
+                    </span>
+
+                    <strong id="countMachinery">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        Vehicles
+                    </span>
+
+                    <strong id="countVehicle">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="count-box">
+
+                    <span>
+                        Safety Cones
+                    </span>
+
+                    <strong id="countCone">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="webcam-note">
+
+                <strong>
+                    Detection Engine
+                </strong>
+
+                <p>
+                    The live monitoring module uses the trained
+                    construction YOLO model to identify workers,
+                    PPE, machinery, vehicles and safety equipment.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= PIPELINE ================= -->
+
+    <div class="pipeline webcam-pipeline">
+        LIVE CAMERA → YOLO DETECTION → PPE MONITORING
+    </div>
+
+</main>
+
+
+
+<script>
+
+let stream = null;
+
+let detectionTimer = null;
+
+let detectionBusy = false;
+
+let cameraRunning = false;
+
+let canvas = document.createElement("canvas");
+
+const video =
+    document.getElementById("camera");
+
+const annotatedFrame =
+    document.getElementById("annotatedFrame");
+
+const placeholder =
+    document.getElementById("cameraPlaceholder");
+
+const startButton =
+    document.getElementById("startButton");
+
+const stopButton =
+    document.getElementById("stopButton");
+
+const connectionStatus =
+    document.getElementById("connectionStatus");
+
+const detectionStatus =
+    document.getElementById("detectionStatus");
+
+const errorMessage =
+    document.getElementById("errorMessage");
+
+
+// ============================================================
+// START CAMERA
+// ============================================================
+
+async function startCamera() {
+
+    errorMessage.textContent = "";
+
+    try {
+
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
+
+            throw new Error(
+                "Your browser does not support webcam access."
+            );
+
+        }
+
+
+        stream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video: {
+                    width: {
+                        ideal: 1280
+                    },
+                    height: {
+                        ideal: 720
+                    }
+                },
+
+                audio: false
+            });
+
+
+        video.srcObject = stream;
+
+        cameraRunning = true;
+
+
+        video.style.display = "block";
+
+        annotatedFrame.style.display = "none";
+
+        placeholder.style.display = "none";
+
+
+        startButton.disabled = true;
+
+        stopButton.disabled = false;
+
+
+        connectionStatus.textContent =
+            "Camera Active";
+
+        connectionStatus.classList.add(
+            "active"
+        );
+
+
+        detectionStatus.textContent =
+            "Starting YOLO detection...";
+
+
+        // Give browser time to start video
+
+        setTimeout(
+            function() {
+
+                sendFrame();
+
+                detectionTimer =
+                    setInterval(
+                        sendFrame,
+                        500
+                    );
+
+            },
+            1000
+        );
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        errorMessage.textContent =
+            "Camera error: "
+            + error.message;
+
+        connectionStatus.textContent =
+            "Camera Error";
+
+        connectionStatus.classList.remove(
+            "active"
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// STOP CAMERA
+// ============================================================
+
+function stopCamera() {
+
+    cameraRunning = false;
+
+
+    if (detectionTimer !== null) {
+
+        clearInterval(
+            detectionTimer
+        );
+
+        detectionTimer = null;
+
+    }
+
+
+    if (stream) {
+
+        stream
+            .getTracks()
+            .forEach(
+                function(track) {
+                    track.stop();
+                }
+            );
+
+        stream = null;
+
+    }
+
+
+    video.srcObject = null;
+
+
+    video.style.display = "none";
+
+    annotatedFrame.style.display = "none";
+
+    placeholder.style.display = "flex";
+
+
+    startButton.disabled = false;
+
+    stopButton.disabled = true;
+
+
+    connectionStatus.textContent =
+        "Camera Off";
+
+    connectionStatus.classList.remove(
+        "active"
+    );
+
+
+    detectionStatus.textContent =
+        "Camera stopped.";
+
+}
+
+
+// ============================================================
+// SEND FRAME TO FLASK
+// ============================================================
+
+async function sendFrame() {
+
+    if (!cameraRunning) {
+        return;
+    }
+
+
+    if (detectionBusy) {
+        return;
+    }
+
+
+    if (
+        video.readyState
+        < 2
+    ) {
+        return;
+    }
+
+
+    detectionBusy = true;
+
+
+    try {
+
+        canvas.width =
+            video.videoWidth;
+
+        canvas.height =
+            video.videoHeight;
+
+
+        const context =
+            canvas.getContext("2d");
+
+
+        context.drawImage(
+            video,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+
+        canvas.toBlob(
+            async function(blob) {
+
+                if (!blob) {
+
+                    detectionBusy = false;
+
+                    return;
+
+                }
+
+
+                const formData =
+                    new FormData();
+
+
+                formData.append(
+                    "frame",
+                    blob,
+                    "webcam.jpg"
+                );
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/webcam/detect",
+                            {
+                                method: "POST",
+                                body: formData
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (
+                        !response.ok
+                        || !data.success
+                    ) {
+
+                        throw new Error(
+                            data.message
+                            || "Detection failed."
+                        );
+
+                    }
+
+
+                    // ------------------------------------------------
+                    // SHOW ANNOTATED FRAME
+                    // ------------------------------------------------
+
+                    annotatedFrame.src =
+                        data.image;
+
+                    annotatedFrame.style.display =
+                        "block";
+
+                    video.style.display =
+                        "none";
+
+
+                    // ------------------------------------------------
+                    // UPDATE COUNTS
+                    // ------------------------------------------------
+
+                    updateCounts(
+                        data.counts
+                    );
+
+
+                    detectionStatus.textContent =
+                        "YOLO detection running";
+
+
+                } catch (error) {
+
+                    console.error(
+                        error
+                    );
+
+                    detectionStatus.textContent =
+                        "Detection error";
+
+                    errorMessage.textContent =
+                        error.message;
+
+                }
+
+
+                detectionBusy = false;
+
+            },
+
+            "image/jpeg",
+
+            0.75
+        );
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        detectionBusy = false;
+
+    }
+
+}
+
+
+// ============================================================
+// UPDATE COUNTS
+// ============================================================
+
+function updateCounts(counts) {
+
+    document.getElementById(
+        "countPerson"
+    ).textContent =
+        counts["Person"] || 0;
+
+
+    document.getElementById(
+        "countHardhat"
+    ).textContent =
+        counts["Hardhat"] || 0;
+
+
+    document.getElementById(
+        "countVest"
+    ).textContent =
+        counts["Safety Vest"] || 0;
+
+
+    document.getElementById(
+        "countNoHardhat"
+    ).textContent =
+        counts["NO-Hardhat"] || 0;
+
+
+    document.getElementById(
+        "countNoVest"
+    ).textContent =
+        counts["NO-Safety Vest"] || 0;
+
+
+    document.getElementById(
+        "countMask"
+    ).textContent =
+        counts["Mask"] || 0;
+
+
+    document.getElementById(
+        "countNoMask"
+    ).textContent =
+        counts["NO-Mask"] || 0;
+
+
+    document.getElementById(
+        "countMachinery"
+    ).textContent =
+        counts["machinery"] || 0;
+
+
+    document.getElementById(
+        "countVehicle"
+    ).textContent =
+        counts["vehicle"] || 0;
+
+
+    document.getElementById(
+        "countCone"
+    ).textContent =
+        counts["Safety Cone"] || 0;
+
+}
+
+</script>
+
+
+</body>
+
+</html>

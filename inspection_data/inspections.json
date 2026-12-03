@@ -1,0 +1,222 @@
+[
+    {
+        "id": "2b5f8051b1",
+        "timestamp": "2026-09-28 19:59:30",
+        "image": "inspection_2b5f8051b1.jpg",
+        "report": "inspection_report_2b5f8051b1.pdf",
+        "counts": {
+            "Hardhat": 2,
+            "NO-Mask": 2,
+            "NO-Safety Vest": 2,
+            "Person": 2
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "2 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 2
+            },
+            {
+                "event": "Potential safety-vest non-compliance",
+                "description": "2 detection(s) classified as NO-Safety Vest.",
+                "severity": "HIGH",
+                "count": 2
+            },
+            {
+                "event": "Potential mask non-compliance",
+                "description": "2 detection(s) classified as NO-Mask.",
+                "severity": "MEDIUM",
+                "count": 2
+            }
+        ],
+        "summary": "Overall inspection summary"
+    },
+    {
+        "id": "93313b3472",
+        "timestamp": "2026-09-25 09:48:03",
+        "image": "inspection_93313b3472.jpg",
+        "report": "inspection_report_93313b3472.pdf",
+        "counts": {
+            "Safety Vest": 1,
+            "Person": 1,
+            "Hardhat": 1
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "1 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 1
+            }
+        ],
+        "summary": "The image shows a construction site with a worker wearing a safety vest, hard hat, and other PPE. The worker is standing on a wooden structure, possibly a building frame, and appears to be engaged in construction work."
+    },
+    {
+        "id": "ab25089e1e",
+        "timestamp": "2026-09-25 09:46:09",
+        "image": "inspection_ab25089e1e.jpg",
+        "report": "inspection_report_ab25089e1e.pdf",
+        "counts": {
+            "Safety Vest": 1,
+            "Hardhat": 1,
+            "Mask": 1,
+            "Person": 1
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "1 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 1
+            }
+        ],
+        "summary": "The image shows a construction site with a worker wearing personal protective equipment (PPE). The worker is wearing a hard hat, safety vest, and gloves. The worker is also wearing a face mask."
+    },
+    {
+        "id": "920457c87a",
+        "timestamp": "2026-09-25 09:44:34",
+        "image": "inspection_920457c87a.jpg",
+        "report": "inspection_report_920457c87a.pdf",
+        "counts": {
+            "Safety Vest": 1,
+            "Hardhat": 1,
+            "Mask": 1,
+            "Person": 1
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "1 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 1
+            }
+        ],
+        "summary": "The image shows a construction site with a worker wearing personal protective equipment (PPE). The worker is wearing a hard hat, safety vest, and gloves. The worker is also wearing a face mask."
+    },
+    {
+        "id": "e31e2f8b14",
+        "timestamp": "2026-09-25 09:42:14",
+        "image": "inspection_e31e2f8b14.jpg",
+        "report": "inspection_report_e31e2f8b14.pdf",
+        "counts": {
+            "Hardhat": 2,
+            "NO-Mask": 3,
+            "Person": 1
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "1 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 1
+            },
+            {
+                "event": "Potential mask non-compliance",
+                "description": "3 detection(s) classified as NO-Mask.",
+                "severity": "MEDIUM",
+                "count": 3
+            }
+        ],
+        "summary": "The image shows two workers on a construction site. One worker is wearing a hard hat and safety gear, while the other is also wearing a hard hat. Both workers are wearing safety vests and gloves. The workers are engaged in some form of construction or maintenance work, as indicated by the presence of machinery and equipment. The site appears to be well-organized, with clear pathways and no visible safety cones."
+    },
+    {
+        "id": "b4c4958add",
+        "timestamp": "2026-09-25 09:20:21",
+        "image": "inspection_b4c4958add.jpg",
+        "report": "inspection_report_b4c4958add.pdf",
+        "counts": {
+            "Hardhat": 2,
+            "NO-Mask": 2,
+            "NO-Safety Vest": 2,
+            "Person": 2
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "2 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 2
+            },
+            {
+                "event": "Potential safety-vest non-compliance",
+                "description": "2 detection(s) classified as NO-Safety Vest.",
+                "severity": "HIGH",
+                "count": 2
+            },
+            {
+                "event": "Potential mask non-compliance",
+                "description": "2 detection(s) classified as NO-Mask.",
+                "severity": "MEDIUM",
+                "count": 2
+            }
+        ],
+        "summary": "The image shows a construction site with two workers. One worker is wearing a blue hard hat and a safety vest, while the other is wearing a red hard hat and a black t-shirt. Both workers are not wearing masks."
+    },
+    {
+        "id": "153eea4976",
+        "timestamp": "2026-09-24 22:22:09",
+        "image": "inspection_153eea4976.jpg",
+        "report": "inspection_report_153eea4976.pdf",
+        "counts": {
+            "Hardhat": 2,
+            "NO-Mask": 2,
+            "NO-Safety Vest": 2,
+            "Person": 2
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "2 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 2
+            },
+            {
+                "event": "Potential safety-vest non-compliance",
+                "description": "2 detection(s) classified as NO-Safety Vest.",
+                "severity": "HIGH",
+                "count": 2
+            },
+            {
+                "event": "Potential mask non-compliance",
+                "description": "2 detection(s) classified as NO-Mask.",
+                "severity": "MEDIUM",
+                "count": 2
+            }
+        ],
+        "summary": "The image shows a construction site with two workers. One worker is wearing a blue hard hat and a safety vest, while the other is wearing a red hard hat and a black t-shirt. Both workers are not wearing masks."
+    },
+    {
+        "id": "1d371d9868",
+        "timestamp": "2026-09-24 19:27:55",
+        "image": "inspection_1d371d9868.jpg",
+        "report": "inspection_report_1d371d9868.pdf",
+        "counts": {
+            "Hardhat": 2,
+            "NO-Mask": 2,
+            "NO-Safety Vest": 2,
+            "Person": 2
+        },
+        "events": [
+            {
+                "event": "Workers detected",
+                "description": "2 person(s) detected in the construction-site image.",
+                "severity": "INFO",
+                "count": 2
+            },
+            {
+                "event": "Potential safety-vest non-compliance",
+                "description": "2 detection(s) classified as NO-Safety Vest.",
+                "severity": "HIGH",
+                "count": 2
+            },
+            {
+                "event": "Potential mask non-compliance",
+                "description": "2 detection(s) classified as NO-Mask.",
+                "severity": "MEDIUM",
+                "count": 2
+            }
+        ],
+        "summary": "The image shows a construction site with two workers. One worker is wearing a blue hard hat and a safety vest, while the other is wearing a red hard hat and a black t-shirt. Both workers are not wearing masks."
+    }
+]

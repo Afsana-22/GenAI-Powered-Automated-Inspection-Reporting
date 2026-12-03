@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Inspection History
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🏗️
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                Construction Safety AI
+            </h1>
+
+            <p>
+                GenAI-Powered Automated Inspection Reporting
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main>
+
+    <div class="section-label">
+        INSPECTION HISTORY
+    </div>
+
+    <h1 class="title">
+        Previous Reports
+    </h1>
+
+    <p class="subtitle">
+        View previously generated construction inspection reports.
+    </p>
+
+
+
+    {% if reports %}
+
+    <div class="history-grid">
+
+        {% for report in reports %}
+
+        <div class="history-card">
+
+            <div class="history-icon">
+                📄
+            </div>
+
+            <h2>
+                Inspection Report
+            </h2>
+
+            <p>
+                {{ report.name }}
+            </p>
+
+            <small>
+                {{ report.timestamp }}
+            </small>
+
+
+            <a
+                href="{{ url_for('image_report', filename=report.name) }}"
+                target="_blank"
+                class="button primary history-button"
+            >
+
+                View Report
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            📋
+        </div>
+
+        <h2>
+            No Reports Yet
+        </h2>
+
+        <p>
+            Complete an image or video inspection
+            to generate your first report.
+        </p>
+
+        <a
+            href="/"
+            class="button primary"
+        >
+
+            Start Inspection
+
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <strong>
+        Construction Safety AI
+    </strong>
+
+    <span>
+        •
+    </span>
+
+    Inspection History
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Construction Safety AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🏗️
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                Construction Safety AI
+            </h1>
+
+            <p>
+                GenAI-Powered Automated Inspection Reporting
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main>
+
+    <div class="section-label">
+        INSPECTION WORKSPACE
+    </div>
+
+    <h1 class="title">
+        Choose your inspection method
+    </h1>
+
+    <p class="subtitle">
+        Select an input type to begin automated safety analysis.
+    </p>
+
+
+
+    <div class="cards">
+
+
+        <!-- ================================================= -->
+        <!-- IMAGE INSPECTION -->
+        <!-- ================================================= -->
+
+        <div class="card">
+
+            <div class="icon image-icon">
+                📷
+            </div>
+
+            <h2>
+                Image Inspection
+            </h2>
+
+            <p>
+                Upload a construction-site image and perform
+                object detection, safety-event analysis and
+                AI-powered inspection reporting.
+            </p>
+
+
+            <form
+                action="/analyze"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <div class="upload-box">
+
+                    <label>
+                        Upload Construction Image
+                    </label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+
+                    <div class="formats">
+                        JPG · JPEG · PNG · WEBP
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="button primary"
+                >
+
+                    🔍 Analyze Image
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- VIDEO INSPECTION -->
+        <!-- ================================================= -->
+
+        <div class="card">
+
+            <div class="icon video-icon">
+                🎥
+            </div>
+
+            <h2>
+                Video Inspection
+            </h2>
+
+            <p>
+                Analyze construction videos frame-by-frame
+                using the trained YOLO inspection pipeline,
+                safety-event detection and Qwen2.5-VL analysis.
+            </p>
+
+
+            <ul class="features">
+
+                <li>
+                    Frame-level object detection
+                </li>
+
+                <li>
+                    Annotated video generation
+                </li>
+
+                <li>
+                    Safety-event analysis
+                </li>
+
+                <li>
+                    AI inspection report
+                </li>
+
+            </ul>
+
+
+            <a
+                href="/video"
+                class="button video-button"
+            >
+
+                🎥 Start Video Inspection
+
+            </a>
+
+
+            <div class="status">
+
+                ✓ Video pipeline connected
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- LIVE MONITORING -->
+        <!-- ================================================= -->
+
+        <div class="card">
+
+            <div class="icon live-icon">
+                📹
+            </div>
+
+            <h2>
+                Live Monitoring
+            </h2>
+
+            <p>
+                Use a webcam for real-time construction-site
+                object detection and PPE monitoring.
+            </p>
+
+
+            <ul class="features">
+
+                <li>
+                    Real-time detection
+                </li>
+
+                <li>
+                    PPE monitoring
+                </li>
+
+                <li>
+                    Live bounding boxes
+                </li>
+
+                <li>
+                    Safety monitoring
+                </li>
+
+            </ul>
+
+
+            <a
+                href="/webcam"
+                class="button live-button"
+            >
+
+                📹 Open Live Monitoring
+
+            </a>
+
+
+            <div class="status">
+
+                ✓ Webcam module connected
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="pipeline">
+        AUTOMATED AI PIPELINE
+    </div>
+
+</main>
+
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Processing | Construction AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 700px;
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 20px;
+            padding: 45px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 16px;
+            background: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #0284c7;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            color: #38bdf8;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .stage {
+            background: #0f172a;
+            border: 1px solid #263244;
+            padding: 18px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            min-height: 55px;
+            line-height: 1.5;
+        }
+
+        .loader {
+            width: 45px;
+            height: 45px;
+            border: 4px solid #334155;
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 30px auto 0;
+        }
+
+        .success {
+            color: #4ade80;
+        }
+
+        .error {
+            color: #f87171;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon" id="icon">
+        ⚙️
+    </div>
+
+    <h1 id="title">
+        AI Video Inspection in Progress
+    </h1>
+
+    <p class="subtitle">
+        Please wait while the system processes your video
+        through YOLO object detection, inspection event
+        generation and Qwen2.5-VL analysis.
+    </p>
+
+    <div class="progress-container">
+        <div
+            class="progress-bar"
+            id="progressBar"
+        ></div>
+    </div>
+
+    <div
+        class="progress-text"
+        id="progressText"
+    >
+        0%
+    </div>
+
+    <div
+        class="stage"
+        id="stage"
+    >
+        Starting video inspection...
+    </div>
+
+    <div class="loader" id="loader"></div>
+
+</div>
+
+<script>
+
+const jobId = "{{ job_id }}";
+
+const progressBar =
+    document.getElementById("progressBar");
+
+const progressText =
+    document.getElementById("progressText");
+
+const stage =
+    document.getElementById("stage");
+
+const title =
+    document.getElementById("title");
+
+const icon =
+    document.getElementById("icon");
+
+const loader =
+    document.getElementById("loader");
+
+
+async function checkStatus() {
+
+    try {
+
+        const response = await fetch(
+            "/video/status/" + jobId
+        );
+
+        const data = await response.json();
+
+        let progress =
+            Number(data.progress || 0);
+
+        progressBar.style.width =
+            progress + "%";
+
+        progressText.textContent =
+            progress + "%";
+
+        stage.textContent =
+            data.message ||
+            data.stage ||
+            "Processing...";
+
+
+        if (data.status === "completed") {
+
+            progressBar.style.width = "100%";
+            progressText.textContent = "100%";
+
+            icon.textContent = "✅";
+            title.textContent =
+                "Inspection Completed";
+
+            stage.textContent =
+                "Your video inspection report is ready.";
+
+            stage.classList.add("success");
+
+            loader.style.display = "none";
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "/video/result/" + jobId;
+
+            }, 1200);
+
+            return;
+        }
+
+
+        if (data.status === "error") {
+
+            icon.textContent = "❌";
+
+            title.textContent =
+                "Inspection Failed";
+
+            stage.textContent =
+                data.error ||
+                data.message ||
+                "An unknown error occurred.";
+
+            stage.classList.add("error");
+
+            loader.style.display = "none";
+
+            return;
+        }
+
+
+        setTimeout(
+            checkStatus,
+            2000
+        );
+
+    } catch (error) {
+
+        stage.textContent =
+            "Unable to contact the inspection server.";
+
+        stage.classList.add("error");
+
+        setTimeout(
+            checkStatus,
+            3000
+        );
+    }
+}
+
+
+checkStatus();
+
+</script>
+
+</body>
+</html>
