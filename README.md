@@ -7,7 +7,7 @@ It analyzes construction images, uploaded videos, and live webcam streams to det
 
 ## Key Features
 
-- **Image Inspection (`/`, `/analyze`):** Upload construction images (`PNG`, `JPG`, `JPEG`, `WEBP`) for YOLOv8n detection, safety-event generation, Qwen2.5-VL contextual analysis, and PDF report export.
+- **Image Inspection:** Upload construction images (`PNG`, `JPG`, `JPEG`, `WEBP`) for YOLOv8n detection, safety-event generation, Qwen2.5-VL contextual analysis, and PDF report export.
 - **Video Inspection:** Background-threaded video pipeline with OpenCV frame sampling, **BoT-SORT** tracking (`iou=0.5`) with multi-frame hit confirmation to reduce duplicate counting, FFmpeg H.264 conversion for browser playback, Qwen2.5-VL analysis, and PDF reporting.
 - **Live Webcam Monitoring:** Real-time webcam detection with live bounding-box previews and per-class object counters.
 - **Safety Event Engine:** Automatically flags severity-ranked site observations (`HIGH` for missing hardhat/vest, `MEDIUM` for missing mask, `INFO` for workers, machinery, vehicles, and safety cones).
