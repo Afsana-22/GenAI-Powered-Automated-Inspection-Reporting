@@ -16,9 +16,6 @@ It analyzes construction images, uploaded videos, and live webcam streams to det
 ---
 
 ## Detected Classes (10 Classes)
-
-Trained on `datasets/data.yaml`:
-
 - `Person`
 - `Hardhat` / `NO-Hardhat`
 - `Safety Vest` / `NO-Safety Vest`
