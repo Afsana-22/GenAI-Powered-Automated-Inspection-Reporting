@@ -8,10 +8,10 @@ It analyzes construction images, uploaded videos, and live webcam streams to det
 ## Key Features
 
 - **Image Inspection (`/`, `/analyze`):** Upload construction images (`PNG`, `JPG`, `JPEG`, `WEBP`) for YOLOv8n detection, safety-event generation, Qwen2.5-VL contextual analysis, and PDF report export.
-- **Video Inspection (`/video`):** Background-threaded video pipeline with OpenCV frame sampling, **BoT-SORT** tracking (`iou=0.5`) with multi-frame hit confirmation to reduce duplicate counting, FFmpeg H.264 conversion for browser playback, Qwen2.5-VL analysis, and PDF reporting.
-- **Live Webcam Monitoring (`/webcam`, `/webcam/detect`):** Real-time webcam detection with live bounding-box previews and per-class object counters.
+- **Video Inspection:** Background-threaded video pipeline with OpenCV frame sampling, **BoT-SORT** tracking (`iou=0.5`) with multi-frame hit confirmation to reduce duplicate counting, FFmpeg H.264 conversion for browser playback, Qwen2.5-VL analysis, and PDF reporting.
+- **Live Webcam Monitoring:** Real-time webcam detection with live bounding-box previews and per-class object counters.
 - **Safety Event Engine:** Automatically flags severity-ranked site observations (`HIGH` for missing hardhat/vest, `MEDIUM` for missing mask, `INFO` for workers, machinery, vehicles, and safety cones).
-- **Automated PDF Reports & History (`/history`):** Generates formatted PDF inspection reports using ReportLab and stores them for later viewing and download.
+- **Automated PDF Reports & History :** Generates formatted PDF inspection reports using ReportLab and stores them for later viewing and download.
 
 ---
 
@@ -96,18 +96,18 @@ construction_inspection/
 ## Setup & Run
 
 ```powershell
-# 1. Clone the repository
+1. Clone the repository
 git clone https://github.com/Afsana-22/GenAI-Powered-Automated-Inspection-Reporting.git
 cd GenAI-Powered-Automated-Inspection-Reporting
 
-# 2. Create and activate a virtual environment
+2. Create and activate a virtual environment
 python -m venv venv
 .\venv\Scripts\activate
 
-# 3. Install dependencies
+3. Install dependencies
 pip install ultralytics flask requests pillow reportlab werkzeug opencv-python pandas matplotlib
 
-# 4. Ensure Ollama is running (with qwen2.5vl:3b pulled), then start the app
+4. Ensure Ollama is running (with qwen2.5vl:3b pulled), then start the app
 python app.py
 ```
 
