@@ -108,15 +108,6 @@ pip install ultralytics flask requests pillow reportlab werkzeug opencv-python p
 python app.py
 ```
 
-Open in your browser:
-
-- **Image Inspection:** `http://127.0.0.1:5000/`
-- **Video Inspection:** `http://127.0.0.1:5000/video`
-- **Live Webcam:** `http://127.0.0.1:5000/webcam`
-- **Report History:** `http://127.0.0.1:5000/history`
-- **Health Check:** `http://127.0.0.1:5000/health`
-
----
 
 ## Author
 
